@@ -3107,6 +3107,182 @@ PEOPLE_SCORE =
   </div>
 
 </div><!-- end tab-hoptuan -->
+<!-- BCT:BEGIN HTML -->
+<div class="tab-content" id="tab-bct">
+<style>
+/* Báo cáo tuần Khối CN-KT — mọi style giới hạn trong #tab-bct (không đụng tab khác) */
+#tab-bct{--bg:#1B5E20;--bm:#2E7D32;--bl:#F1F8E9;--rg:#43A047;--ra:#FDD835;--rr:#E53935;--gy:#90A4AE;--tx:#1F2D25;--mu:#5A6B62;--bd:#D7E4DB;color:var(--tx);font-size:13px}
+#tab-bct .bct-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;background:#fff;border:1px solid var(--bd);border-left:6px solid var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+#tab-bct .bct-head h2{margin:0;font-size:18px;color:var(--bg)}
+#tab-bct .bct-lbl{font-size:11px;background:#FDECEA;color:#B71C1C;border:1px solid #F5C6C2;border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:6px}
+#tab-bct .bct-subh{font-size:11.5px;color:var(--mu);margin-top:4px;max-width:820px}
+#tab-bct .bct-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tab-bct .bct-ctl select{padding:5px 8px;border:1px solid var(--bd);border-radius:6px;font-size:12.5px;margin-left:4px}
+#tab-bct .bct-btn{border:1px solid var(--bm);background:#fff;color:var(--bm);border-radius:6px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+#tab-bct .bct-btn.p{background:var(--bg);color:#fff}
+#tab-bct .bct-src{font-size:11px;color:var(--mu);margin:0 2px 8px;line-height:1.6}
+#tab-bct .bct-err{color:#B71C1C}
+#tab-bct .bct-warn{background:#FFF8E1;border:1px solid #FFE082;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12.5px}
+#tab-bct .bct-load{padding:30px;text-align:center;color:var(--mu)}
+#tab-bct .bct-spin{display:inline-block;width:16px;height:16px;border:3px solid #C8E6C9;border-top-color:var(--bg);border-radius:50%;animation:bctsp 1s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes bctsp{to{transform:rotate(360deg)}}
+#tab-bct .bct-card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+#tab-bct .bct-card h3{margin:0 0 10px;font-size:15px;color:var(--bg);border-bottom:2px solid var(--bl);padding-bottom:6px}
+#tab-bct .bct-card h3 small{font-weight:400;color:var(--mu);font-size:11.5px;margin-left:6px}
+#tab-bct .bct-card h4{margin:12px 0 6px;font-size:13px;color:var(--bm)}
+#tab-bct .bct-t1{border-top:5px solid var(--bg)}
+#tab-bct .bct-t1g{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px;margin-bottom:10px}
+#tab-bct .bct-chung{border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;border:2px solid}
+#tab-bct .bct-chung b{font-size:18px}#tab-bct .bct-chung small{color:var(--mu);font-size:10.5px}#tab-bct .bct-chung em{font-size:11.5px;color:#B71C1C;font-style:normal;font-weight:700}
+#tab-bct .bct-chung.g{background:#E8F5E9;border-color:var(--rg)}#tab-bct .bct-chung.a{background:#FFFDE7;border-color:#F9A825}#tab-bct .bct-chung.r{background:#FFEBEE;border-color:var(--rr)}#tab-bct .bct-chung.n{background:#ECEFF1;border-color:var(--gy)}
+#tab-bct .bct-msg{background:var(--bl);border-radius:10px;padding:10px 12px;line-height:1.55}
+#tab-bct .bct-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px;margin-bottom:10px}
+#tab-bct .bct-tile{border:1px solid var(--bd);border-top:5px solid var(--gy);border-radius:9px;padding:8px 10px;background:#fff;min-width:0}
+#tab-bct .bct-tile.g{border-top-color:var(--rg)}#tab-bct .bct-tile.a{border-top-color:#F9A825}#tab-bct .bct-tile.r{border-top-color:var(--rr)}
+#tab-bct .bct-tile .t{font-size:11px;font-weight:700;color:var(--mu);min-height:28px}
+#tab-bct .bct-tile .v{font-size:24px;font-weight:800;color:var(--tx);line-height:1.2}
+#tab-bct .bct-tile.r .v{color:#C62828}
+#tab-bct .bct-tile .s{font-size:11px;color:var(--mu)}
+#tab-bct .bct-tile .d{font-size:11px;color:var(--mu);margin:2px 0}
+#tab-bct .bct-tile .m{font-size:11px;color:var(--mu);margin-top:3px}
+#tab-bct .bct-sp{width:100%;height:34px;display:block}
+#tab-bct .bct-sp-na{font-size:10px;color:var(--gy);height:34px;line-height:34px}
+#tab-bct .bct-dt{font-size:11px;color:var(--mu);white-space:nowrap}#tab-bct .bct-dt.up{color:#2E7D32}#tab-bct .bct-dt.down{color:#C62828}
+#tab-bct .bct-pill{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;white-space:nowrap;border:1px solid}
+#tab-bct .bct-pill.g{background:#E8F5E9;border-color:#A5D6A7}#tab-bct .bct-pill.a{background:#FFFDE7;border-color:#FFE082}#tab-bct .bct-pill.r{background:#FFEBEE;border-color:#EF9A9A}#tab-bct .bct-pill.n{background:#ECEFF1;border-color:#CFD8DC}
+#tab-bct .bct-do2{color:#fff;background:#B71C1C;border-radius:4px;padding:0 5px;font-size:10.5px;white-space:nowrap;display:inline-block}
+#tab-bct .bct-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#tab-bct .bct-g2 ol{margin:4px 0 0 18px;padding:0;line-height:1.55}
+#tab-bct .bct-tw{overflow-x:auto;border:1px solid var(--bd);border-radius:8px;margin:4px 0 6px}
+#tab-bct .bct-t{border-collapse:collapse;width:100%;font-size:12px}
+#tab-bct .bct-t th{background:var(--bg);color:#fff;text-align:left;padding:6px 8px;font-weight:700;white-space:nowrap}
+#tab-bct .bct-t th.n,#tab-bct .bct-t td.n{text-align:right;font-variant-numeric:tabular-nums}
+#tab-bct .bct-t td{padding:5px 8px;border-top:1px solid #EAF1EC;vertical-align:top}
+#tab-bct .bct-t tr.r td:first-child{box-shadow:inset 4px 0 var(--rr)}#tab-bct .bct-t tr.a td:first-child{box-shadow:inset 4px 0 #F9A825}#tab-bct .bct-t tr.g td:first-child{box-shadow:inset 4px 0 var(--rg)}#tab-bct .bct-t tr.n td:first-child{box-shadow:inset 4px 0 var(--gy)}
+#tab-bct .bct-note{font-size:11px;color:var(--mu);margin-top:6px;line-height:1.5}
+#tab-bct .bct-nd{background:#F7FBF8;border-left:4px solid var(--bm);border-radius:0 8px 8px 0;padding:7px 10px;margin-top:8px;line-height:1.55}
+#tab-bct .bct-hd{border-left:4px solid #F9A825;background:#FFFDF5;border-radius:0 8px 8px 0;padding:6px 10px;margin-top:6px}
+#tab-bct .bct-hd ul{margin:3px 0 0 18px;padding:0;line-height:1.55}
+#tab-bct .bct-kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px 14px}
+#tab-bct .bct-kv{padding:5px 0;border-bottom:1px dashed #E3ECE6;line-height:1.5}
+#tab-bct .bct-kv span{display:block;font-size:11px;color:var(--mu)}
+#tab-bct .bct-kv b{font-size:15px}
+#tab-bct .bct-g{color:var(--gy)}
+#tab-bct .bct-small{font-size:12px;margin-top:6px;line-height:1.55}
+#tab-bct .bct-xam{display:inline-block;background:#ECEFF1;color:#546E7A;border-radius:6px;padding:4px 10px;font-size:12px}
+#tab-bct .bct-ch{width:100%;height:auto;display:block}
+#tab-bct .bct-lg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mu);margin-top:2px}
+#tab-bct .bct-lg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+#tab-bct .bct-nk{display:flex;flex-wrap:wrap;gap:6px}
+#tab-bct .bct-nki{border:1px solid var(--bd);border-left:5px solid var(--gy);border-radius:6px;padding:4px 8px;font-size:11.5px;background:#fff}
+#tab-bct .bct-nki small{display:block;color:var(--mu);font-size:10.5px}
+#tab-bct .bct-nki.g{border-left-color:var(--rg)}#tab-bct .bct-nki.a{border-left-color:#F9A825}#tab-bct .bct-nki.r{border-left-color:var(--rr)}
+#tab-bct .bct-lv{font-weight:800;border-radius:4px;padding:0 6px;color:#fff;background:#78909C}#tab-bct .bct-lv.P0{background:#C62828}#tab-bct .bct-lv.P1{background:#EF6C00}
+#tab-bct .bct-pre{white-space:pre-wrap;line-height:1.6;background:#FFFBF2;border-left:5px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px}
+/* nhận định theo bộ phận */
+#tab-bct .bct-bpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+#tab-bct .bct-bpc{border:1px solid var(--bd);border-top:5px solid var(--gy);border-radius:10px;padding:10px 12px;background:#FAFCFB;min-width:0}
+#tab-bct .bct-bpc.g{border-top-color:var(--rg)}#tab-bct .bct-bpc.a{border-top-color:#F9A825}#tab-bct .bct-bpc.r{border-top-color:var(--rr)}
+#tab-bct .bct-bph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;color:var(--bg);font-size:13.5px}
+#tab-bct .bct-bpc h5{margin:9px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--bm)}
+#tab-bct .bct-is{list-style:none;margin:0;padding:0;line-height:1.5;font-size:12px}
+#tab-bct .bct-is li{padding:2px 0 2px 8px;border-left:3px solid var(--gy);margin-bottom:3px}
+#tab-bct .bct-is li.xl{border-left-color:var(--rg);color:#2E7D32}#tab-bct .bct-is li.ton{border-left-color:#F9A825}#tab-bct .bct-is li.moi{border-left-color:var(--rr)}
+#tab-bct .bct-cv{margin:2px 0 0 18px;padding:0;line-height:1.55;font-size:12px}
+#tab-bct .bct-cv li{margin-bottom:3px}
+#tab-bct .bct-giao{border:1px solid var(--bm);background:#fff;color:var(--bm);border-radius:5px;padding:0 6px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+#tab-bct .bct-giao:hover{background:var(--bm);color:#fff}
+/* kết luận họp + biên bản */
+#tab-bct .bct-klbox{border-left:5px solid var(--bg);background:#F7FBF8;border-radius:0 8px 8px 0;padding:8px 10px;margin-bottom:8px}
+#tab-bct .bct-klf{border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+#tab-bct .bct-klf label{display:block;font-size:11.5px;color:var(--mu);margin-top:6px}
+#tab-bct .bct-klf input,#tab-bct .bct-klf textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;margin-top:2px;color:var(--tx)}
+#tab-bct .bct-g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 10px}
+#tab-bct .bct-lks{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+#tab-bct a.bct-btn{text-decoration:none;display:inline-block}
+#tab-bct .bct-igimg{max-width:420px;width:100%;border:1px solid var(--bd);border-radius:8px;margin:4px 0 8px;display:block}
+#tab-bct .bct-igmini{width:110px;border:1px solid var(--bd);border-radius:4px;display:block}
+/* infographic 1 trang */
+/* infographic 1 trang khổ ngang 1600 px (chụp ×1,2 ≈ 1920 px) – bố cục theo mẫu GS6 (15/11/2026) */
+#tab-bct .bct-igw{overflow:hidden;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:zoom-in;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#tab-bct .bct-igw .bct-ig2{transform-origin:0 0;pointer-events:none}
+#tab-bct .bct-igw:hover{outline:3px solid #A5D6A7}
+#tab-bct .bct-ig2{width:1600px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#1A1A1A;font-size:13px;box-sizing:border-box}
+#tab-bct .ig-hd{display:flex;align-items:center;gap:16px;background:#1B5E20;color:#fff;padding:12px 20px}
+#tab-bct .ig-hd img{height:58px;width:auto;background:#fff;border-radius:8px;padding:4px}
+#tab-bct .ig-tt{flex:1;min-width:0}#tab-bct .ig-tt b{display:block;font-size:25px;letter-spacing:.3px}#tab-bct .ig-tt span{font-size:14px;opacity:.92}
+#tab-bct .ig-dt{text-align:right}#tab-bct .ig-dt small{display:block;font-size:12.5px;margin-top:5px;opacity:.92}
+#tab-bct .ig-den{display:inline-block;border-radius:999px;padding:7px 20px;font-weight:800;font-size:21px;background:#9E9E9E;color:#fff}
+#tab-bct .ig-den.r{background:#E53935}#tab-bct .ig-den.a{background:#F9A825;color:#1A1A1A}#tab-bct .ig-den.g{background:#43A047}
+#tab-bct .ig-msg{margin:10px 16px;background:#F1F8E9;border-left:6px solid #E2B500;padding:8px 14px;font-size:14px;line-height:1.5}
+#tab-bct .ig-gold{color:#B8860B}
+#tab-bct .ig-cards{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:0 16px}
+#tab-bct .ig-c{border:1px solid #D7DED7;border-top:5px solid #9E9E9E;border-radius:8px;padding:6px 9px;min-width:0}
+#tab-bct .ig-c.g{border-top-color:#43A047}#tab-bct .ig-c.a{border-top-color:#F9A825}#tab-bct .ig-c.r{border-top-color:#E53935}
+#tab-bct .ig-c i{display:block;font-style:normal;font-size:11px;font-weight:700;color:#455A64;text-transform:uppercase;min-height:28px;line-height:1.25}
+#tab-bct .ig-cv{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#tab-bct .ig-cv b{font-size:25px;line-height:1.15;white-space:nowrap}#tab-bct .ig-c.r .ig-cv b{color:#C62828}
+#tab-bct .ig-u{font-size:11px;color:#616161}
+#tab-bct .ig-sp{width:70px;height:26px;flex-shrink:0}
+#tab-bct .ig-c small{display:block;font-size:10.5px;color:#616161;line-height:1.3}#tab-bct .ig-c em{color:#C62828;font-style:normal;font-weight:700}
+#tab-bct .ig-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 16px 0}
+#tab-bct .ig-p{border:1px solid #D7DED7;border-radius:8px;padding:6px 10px 8px;min-width:0}
+#tab-bct .ig-p h5{margin:0 0 4px;font-size:14px;color:#1B5E20;text-transform:uppercase;border-bottom:2px solid #E8F0EA;padding-bottom:3px}
+#tab-bct .ig-p .bct-ch,#tab-bct .ig-svg{width:100%;height:auto;display:block}
+#tab-bct .ig-p .bct-lg{font-size:11px}
+#tab-bct .ig-p ol{margin:2px 0 0 18px;padding:0;line-height:1.45;font-size:12.5px}#tab-bct .ig-p li{margin-bottom:3px}
+#tab-bct .ig-p table{border-collapse:collapse;width:100%;font-size:12.5px}
+#tab-bct .ig-p th{background:#1B5E20;color:#fff;text-align:left;padding:5px 6px;font-size:12px}#tab-bct .ig-p td{padding:6px;border-top:1px solid #EAF1EC}
+#tab-bct .ig-p .n{text-align:right}#tab-bct .ig-p td small{color:#78909C}
+#tab-bct .ig-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#9E9E9E}#tab-bct .ig-dot.g{background:#43A047}#tab-bct .ig-dot.a{background:#F9A825}#tab-bct .ig-dot.r{background:#E53935}
+#tab-bct .ig-na{color:#9E9E9E;font-size:12px;padding:20px 0;text-align:center}#tab-bct .ig-m{color:#616161;font-size:11.5px;margin:2px 0}
+#tab-bct .ig-ft{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;border-top:3px solid #1B5E20;padding:6px 16px;font-size:11.5px;color:#616161}
+#tab-bct .ig-ft b{background:#E53935;color:#fff;padding:2px 8px;border-radius:3px}
+/* mục Giao việc tuần (khung D chuyển từ tab Họp tuần) */
+#tab-bct .bct-dpanel{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:#FAFCFB;box-shadow:none;margin:0 0 10px}
+@media(max-width:900px){#tab-bct .bct-bpg{grid-template-columns:minmax(0,1fr)}}
+#tab-bct .bct-foot{text-align:center;font-size:11px;color:var(--mu);margin:6px 0 20px}
+@media(max-width:900px){#tab-bct .bct-t1g,#tab-bct .bct-g2{grid-template-columns:minmax(0,1fr)}}
+/* 15/11: dải trạng thái tuần, khung infographic Drive, PIN, xem lớn */
+#tab-bct .bct-buoc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+#tab-bct .bct-buoc>div{border:1px solid var(--bd);border-radius:8px;padding:7px 10px;background:#fff;font-size:12px;border-left-width:5px}
+#tab-bct .bct-buoc>div b{display:block;font-size:12.5px}#tab-bct .bct-buoc>div span{color:var(--mu)}
+#tab-bct .bct-buoc>.g{border-left-color:#43A047;background:#F7FBF8}#tab-bct .bct-buoc>.a{border-left-color:#FDD835;background:#FFFDF2}#tab-bct .bct-buoc>.n{border-left-color:#B0BEC5}
+#tab-bct .bct-infothe{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:14px;align-items:start;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff}
+#tab-bct .bct-infothe img{width:100%;border:1px solid var(--bd);border-radius:6px;cursor:zoom-in;display:block}
+#tab-bct .bct-infothe .tt{font-size:15px;font-weight:800;margin-bottom:4px}
+#tab-bct .bct-infotrong{border:1px dashed #B0BEC5;border-radius:8px;padding:8px 12px;margin:10px 0;color:var(--mu);font-size:12.5px;background:#FAFAFA}
+#tab-bct .bct-pinrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#tab-bct .bct-klf label.bct-pin{display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);font-weight:600}
+#tab-bct .bct-klf label.bct-pin input{width:96px;display:inline-block;margin:0;letter-spacing:3px}
+#tab-bct .bct-pinok{font-size:12.5px;color:#1B5E20}
+#tab-bct .bct-btn[disabled]{opacity:.5;cursor:not-allowed}
+#tab-bct .bct-igmini{cursor:zoom-in}
+#bct-infm{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;padding:12px;overflow:auto}
+#bct-infm .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:10px;font:13px Arial,sans-serif}
+#bct-infm .bar a,#bct-infm .bar button{font:12px Arial,sans-serif;padding:4px 10px;border:1px solid #C8D3CC;border-radius:6px;background:#fff;color:#1B5E20;text-decoration:none;cursor:pointer}
+#bct-infm .bar button[disabled]{opacity:.45;cursor:default}#bct-infm .bar b{margin-right:6px}
+#bct-infm img{max-width:min(1600px,100%);height:auto;background:#fff;border-radius:6px}
+#bct-infm iframe{width:min(1400px,100%);height:85vh;border:0;background:#fff}
+@media (max-width:900px){#tab-bct .bct-buoc{grid-template-columns:1fr}#tab-bct .bct-infothe{grid-template-columns:1fr}}
+/* lớp xem lớn infographic (vừa màn hình) */
+#tab-bct .bct-igm{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;padding:10px;box-sizing:border-box}
+#tab-bct .bct-igm .bar{display:flex;gap:8px;align-items:center;background:#fff;border-radius:8px;padding:5px 10px;margin-bottom:8px;font-size:13px}
+#tab-bct .bct-igm .stage{position:relative;overflow:hidden;background:#fff;border-radius:6px}
+#tab-bct .bct-igm .bct-ig2{transform-origin:0 0;position:absolute;left:0;top:0}
+#bct-infm img{max-width:calc(100vw - 30px);max-height:calc(100vh - 80px);width:auto;height:auto;object-fit:contain}
+@media print{
+  body.bct-printing *{visibility:hidden}
+  body.bct-printing #tab-bct,body.bct-printing #tab-bct *{visibility:visible}
+  body.bct-printing #tab-bct{position:absolute;left:0;top:0;width:100%;display:block}
+  body.bct-printing #tab-bct .bct-ctl,body.bct-printing #tab-bct .bct-klf,body.bct-printing #tab-bct .bct-giao{display:none}
+  body.bct-printing #tab-bct .bct-card{break-inside:avoid;box-shadow:none}
+  body.bct-printing #tab-bct *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div id="bct-root"></div>
+</div>
+<!-- BCT:END HTML -->
 
 
 </div><!-- end content -->
@@ -5830,12 +6006,14 @@ function selectDashBP(btn) {
     setTimeout(initTDT, 50);
   } else if(bpId === 'hoptuan') {
     // Họp tuần — tab tổng hợp, không cần L2
+    if (window.BCT) { BCT.nav(wrap, l2, ph); } else {   /* BCT-NAV: thanh tab con Họp tuần | Báo cáo tuần */
     ph.classList.remove('show');
     wrap.classList.remove('open');
     l2.innerHTML = '';
     document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
     document.getElementById('tab-hoptuan').classList.add('active');
     setTimeout(()=>{ if(window.HT_init) window.HT_init(); }, 50);
+    }
   } else if(bpId === 'noibo') {
     // Nội bộ GSQV — module NB tự dựng L2 + tải dữ liệu khi mở lần đầu
     ph.classList.remove('show');
@@ -12096,5 +12274,1083 @@ window.TQV4 = (function(){
 })();
 </script>
 <!-- TQV4:END JS -->
+<!-- BCT:BEGIN JS -->
+<script>
+/* ════════════════════════════════════════════════════════════════
+   BÁO CÁO TUẦN KHỐI CN-KT (group 📅 Họp tuần › tab "📑 Báo cáo tuần") — anh duyệt làm thử 14/11/2026
+   Khung theo file "Đề xuất phương án báo cáo tuần Khối CN-KT" (14/11/2026): trang 1 điều hành + 9 góc độ + mục chưa có dữ liệu.
+   Tính năng theo mục 09 GS6 Control Tower: chọn tuần ISO, đèn chung, 8 ô chỉ số (tuần · tuần trước · xu hướng 8 tuần · đèn),
+   3 điểm đỏ, quyết định cần chốt, ưu tiên tuần tới, nhận định trước họp, sức khỏe dữ liệu, In / Lưu PDF.
+   Anh chốt 14/11: (1) khung Đề xuất; (2) mục tiêu 98/98/95/85 ghi "giả định"; (3) số theo người chỉ hiện tải việc để điều phối,
+   KHÔNG chấm điểm / xếp loại; (4) BP Thiết kế – Chế bản lấy theo quy tắc tab riêng (dòng có STT là số).
+   Nguồn: chỉ đọc Sheet SPM đang dùng — 4 sheet công việc (HT_BP), Bản tin (BT.data: Bravo, ECN), DATA_NPI (DATA.records),
+   KBA_LUOT, NHAT_KY_NGUON, 📊 THỐNG KÊ (V4). Không nhập tay, không ước tính.
+   ════════════════════════════════════════════════════════════════ */
+window.BCT = (function(){
+  const KBA_ID = '16sk2PgwrOMEY1lfNc32KEyvaw2HHyX0EZMmUbnwnO-w';
+  const PH_ID = '1V9kJpx6Ae-jWYSMYOjnfOoR1QxIlLsqKU5UXaQLKdGc';
+  const BP = [ {k:'data', ten:'Dữ liệu CN & Hệ thống', ng:'Trưởng BP DLCN'}, {k:'thietke', ten:'Thiết kế – Chế bản', ng:'Trưởng BP Thiết kế – Chế bản'},
+               {k:'spmnpi', ten:'CN triển khai & tối ưu SX', ng:'Trưởng BP CN triển khai'}, {k:'dev', ten:'Phát triển CN & Ứng dụng', ng:'Trưởng BP Phát triển CN'} ];
+  const MT = {ontime:98, ftr:98, mauDh:95, mauPass:85, devOn:95};          // giả định — chờ anh chốt chính thức
+  const FTR_FROM = new Date(2026, 6, 4);
+  const STALE = 3;                                                      // nguồn cũ hơn 3 ngày so với mốc chốt → Xám
+  const S = {wk:null, T:{}, raw:{}, B:null, kba:null, nk:null, v4:null, err:{}, loadP:null, at:null, api:null, pin:null, ver:null, draft:{}, giaoL:[], klMsg:null};   // pin chỉ giữ trong phiên (không lưu trình duyệt)
+
+  // ── tiện ích ──
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = n => n==null||isNaN(n) ? '–' : Math.round(n).toLocaleString('vi-VN');
+  const f1 = n => n==null||isNaN(n) ? '–' : (Math.round(n*10)/10).toLocaleString('vi-VN');
+  const fp = n => n==null||isNaN(n) ? '–' : f1(n) + '%';
+  const pct = (a,b) => b>0 ? a*100/b : null;
+  const nz = s => String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0111/g,'d').replace(/\s+/g,' ').trim();
+  const d0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addD = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+  const pad = n => String(n).padStart(2,'0');
+  const dm = d => d ? pad(d.getDate()) + '/' + pad(d.getMonth()+1) : '–';
+  const dmy = d => d ? dm(d) + '/' + d.getFullYear() : '–';
+  const monday = d => addD(d0(d), -((d.getDay()+6)%7));
+  const isoWeek = d => { const t = d0(d); t.setDate(t.getDate()+3-((t.getDay()+6)%7)); const w1 = new Date(t.getFullYear(),0,4); return 1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7); };
+  const isoYear = d => { const t = d0(d); t.setDate(t.getDate()+3-((t.getDay()+6)%7)); return t.getFullYear(); };
+  const inR = (d,a,b) => d && d >= a && d <= b;
+  const mx = a => a.reduce((m,x) => (!m || x > m) ? x : m, null);
+  const median = a => { if (!a.length) return null; const s = a.slice().sort((x,y)=>x-y), m = s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+  function pd(v){
+    if (v == null || v === '') return null;
+    if (v instanceof Date) return isNaN(v) ? null : d0(v);
+    const s = String(v).trim(); let m;
+    if ((m = /^Date\((\d+),(\d+),(\d+)/.exec(s))) return new Date(+m[1], +m[2], +m[3]);
+    if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s))) return new Date(+m[1], +m[2]-1, +m[3]);
+    if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/.exec(s))) { let y = +m[3]; if (y < 100) y += 2000; return new Date(y, +m[2]-1, +m[1]); }
+    return null;
+  }
+  const cdate = c => !c ? null : (typeof c.v === 'string' && /^Date\(/.test(c.v) ? pd(c.v) : pd(c.f != null ? c.f : c.v));
+  const ctext = c => !c ? '' : String(c.f != null ? c.f : (c.v != null ? c.v : '')).trim();
+  function cnum(c){ if (!c) return 0; if (typeof c.v === 'number') return c.v; let s = ctext(c).replace(/\s/g,''); if (!s) return 0; if (s.indexOf(',') >= 0) s = s.replace(/\./g,'').replace(',','.'); const v = parseFloat(s); return isNaN(v) ? 0 : v; }
+
+  // ── tuần ──
+  function week(a){ a = monday(a); const b = addD(a,6), t = d0(new Date()); return {a, b, asof: b < t ? b : t, cur: b >= t, w: isoWeek(a), y: isoYear(a), tag: isoYear(a) + '-W' + pad(isoWeek(a)),
+    lb: 'Tuần ' + isoWeek(a) + ' (' + dm(a) + ' – ' + dmy(b) + ')', sh: 'W' + pad(isoWeek(a))}; }
+  const prevW = W => week(addD(W.a, -7));
+  const weeksBack = (W, n) => { const o = []; for (let i = n-1; i >= 0; i--) o.push(week(addD(W.a, -7*i))); return o; };
+  function defaultWeek(){ const t = new Date(), dow = (t.getDay()+6)%7; return week(dow >= 4 ? t : addD(t, -7)); }   // thứ 6 → CN: tuần này; thứ 2 → 5: tuần vừa kết thúc
+
+  // ── tải dữ liệu ──
+  function parseTasks(k, t){
+    const out = [], all = [];
+    (t.rows||[]).forEach(r => {
+      const c = r.c||[], g = i => ctext(c[i]);
+      if (!(c.some(x => ctext(x) !== ''))) return;
+      all.push(1);
+      const stt = g(0).replace(/\.0+$/,'');
+      if (k === 'thietke') { if (!stt || isNaN(parseFloat(stt))) return; }      // quy tắc tab riêng BP Thiết kế (anh chốt 14/11)
+      else if (!g(6)) return;                                                // cột G Nội dung trống = dòng mẫu (quy tắc Bản tin)
+      const T = nz(g(19)), St = nz(g(18)), kt = cdate(c[11]), ht = cdate(c[13]);
+      const done = St.indexOf('ket thuc') >= 0 || !!ht || nz(g(5)).indexOf('hoan thanh') === 0;
+      let late = T ? (T.indexOf('sau han') >= 0 && T.indexOf('hoan thanh') >= 0) : (!!ht && !!kt && ht > kt), mt = null;   // cùng quy tắc Bản tin (cột T Cảnh báo tiến độ)
+      if (late && window.MIENTRU) { mt = MIENTRU.match(k, {pic:g(8), kt:g(11), nhom:g(2), stt:g(0)}); if (mt) late = false; }
+      out.push({stt, duan:g(1), nhom:g(2)||'(trống)', ut:g(3), nd:g(6), pic:g(8), kt, ht, done, late, mt, nguon:g(23), tg:g(24),
+        lechTT: !!ht && nz(g(5)).indexOf('hoan thanh') !== 0 && nz(g(5)).indexOf('huy') !== 0});   // đã có ngày hoàn thành thực tế nhưng cột Tình trạng chưa "Hoàn thành"
+    });
+    out.allRows = all.length;
+    return out;
+  }
+  function load(force){
+    if (S.loadP && !force) return S.loadP;
+    S.err = {};
+    S.loadP = (async () => {
+      if (window.MIENTRU) { try { await MIENTRU.load(); } catch(e) {} }
+      const jobs = BP.map(b => gvizFetch(HT_BP[b.k].id, HT_BP[b.k].tab, HT_BP[b.k].hr, 'select * limit 99999', 90000));
+      jobs.push(window.BT ? BT.data() : Promise.reject(new Error('Thiếu module Bản tin')));
+      jobs.push(gvizFetch(KBA_ID, 'KBA_LUOT', 1, 'select A,B,C,D,E,G,J', 60000));
+      jobs.push(gvizFetch(KBA_ID, 'NHAT_KY_NGUON', 1, 'select *', 30000));
+      jobs.push(gvizFetch(PH_ID, '📊 THỐNG KÊ', 1, 'select A,B', 30000));
+      // Nội bộ GSQV (anh yêu cầu 14/11): dự án tự động hóa / savecost (tab TDH), theo dõi vấn đề (VANDE), kế hoạch 30–60 ngày (_PAGE_kehoach)
+      const gsqvP = Promise.allSettled([gvizFetch(KBA_ID, 'TDH', 1, 'select *', 30000), gvizFetch(KBA_ID, 'VANDE', 1, 'select *', 30000), keHoach()]);
+      const npiP = waitNPI(), apiP = loadApi();
+      const r = await Promise.allSettled(jobs);
+      BP.forEach((b,i) => { if (r[i].status === 'fulfilled') S.T[b.k] = parseTasks(b.k, r[i].value); else { S.T[b.k] = null; S.err[b.k] = msg(r[i].reason); } });
+      const n = BP.length;
+      if (r[n].status === 'fulfilled') S.B = r[n].value; else S.err.bt = msg(r[n].reason);
+      if (r[n+1].status === 'fulfilled') {
+        const t = r[n+1].value, L = (t.cols||[]).map(c => nz(c.label));
+        if (L[0] && L[0].indexOf('ngay') !== 0) S.err.kba = 'Tab KBA_LUOT sai cấu trúc';
+        else S.kba = (t.rows||[]).map(x => { const c = x.c||[]; return {d:cdate(c[0]), may:ctext(c[2]), kh:ctext(c[4]), ma:cnum(c[5]), ph:cnum(c[6])}; }).filter(x => x.d);
+      } else S.err.kba = msg(r[n+1].reason);
+      if (r[n+2].status === 'fulfilled') { try { S.nk = nkRows(r[n+2].value); } catch(e) { S.err.nk = e.message; } } else S.err.nk = msg(r[n+2].reason);
+      if (r[n+3].status === 'fulfilled') {
+        const m = {}; (r[n+3].value.rows||[]).forEach(x => { const c = x.c||[], k = ctext(c[0]); if (k) m[k] = c[1] ? (typeof c[1].v === 'number' ? c[1].v : cnum(c[1])) : null; });
+        if ('Tổng mẫu sau filter V4' in m) S.v4 = {loc:m['Tổng mẫu sau filter V4'], thanh:m['Mẫu chuyển thành đơn hàng']}; else S.err.v4 = 'Tab 📊 THỐNG KÊ sai cấu trúc';
+      } else S.err.v4 = msg(r[n+3].reason);
+      const [tdh, vd, kh] = await gsqvP;
+      try { if (tdh.status !== 'fulfilled') throw tdh.reason; S.tdh = objRows(tdh.value, 'ma'); } catch(e) { S.err.tdh = msg(e); }
+      try { if (vd.status !== 'fulfilled') throw vd.reason; S.vd = objRows(vd.value, 'hangMuc'); } catch(e) { S.err.vd = msg(e); }
+      if (kh.status === 'fulfilled') S.kh = kh.value; else S.err.kh = msg(kh.reason);
+      try { await npiP; } catch(e) { S.err.npi = e.message; }
+      S.api = await apiP;
+      S.at = new Date();
+    })();
+    S.loadP.catch(() => { S.loadP = null; });
+    return S.loadP;
+  }
+  const msg = e => (e && e.message) || String(e || 'lỗi');
+  // bảng gviz có tiêu đề = khóa (tab TDH, VANDE do NOIBO_GSQV\sync_noibo_gsqv.py ghi) → mảng đối tượng; kiểm tra cột khóa (gviz sai tên tab trả tab đầu)
+  function objRows(t, key){
+    const val = c => !c ? null : (typeof c.v === 'number' || typeof c.v === 'boolean' ? c.v : (c.f != null ? c.f : c.v));
+    let head = (t.cols||[]).map(c => String(c.label||'').trim()), rows = (t.rows||[]).map(r => (r.c||[]).map(val));
+    if (head.indexOf(key) < 0 && rows[0] && rows[0].map(String).indexOf(key) >= 0) { head = rows[0].map(String); rows = rows.slice(1); }
+    if (head.indexOf(key) < 0) throw new Error('tab sai cấu trúc (thiếu cột ' + key + ')');
+    return rows.map(r => { const o = {}; head.forEach((h,i) => { o[h] = r[i]; }); return o; }).filter(o => o[key] != null && o[key] !== '');
+  }
+  // Kế hoạch 30–60 ngày: file con kehoach.html của trang GSQV (tab _PAGE_kehoach, gzip+base64) → đối tượng D trong trang
+  async function keHoach(){
+    const t = await gvizFetch(KBA_ID, '_PAGE_kehoach', null, null, 90000);
+    const parts = (t.rows||[]).map(r => [+(r.c[0] && r.c[0].v), (r.c[1] && r.c[1].v) || '']).sort((a,b) => a[0]-b[0]).map(x => x[1]);
+    if (!parts.length) throw new Error('tab _PAGE_kehoach trống');
+    const bin = atob(parts.join('')), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const html = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    const m = /const D = (\{[\s\S]*?\});\s*\n/.exec(html); if (!m) throw new Error('không thấy dữ liệu kế hoạch trong trang');
+    return JSON.parse(m[1]);
+  }
+  function waitNPI(){   // DATA_NPI do tab BP CN triển khai nạp lúc mở trang (biến DATA toàn cục)
+    return new Promise((ok, no) => {
+      const t0 = Date.now();
+      (function chk(){
+        try { if (typeof DATA !== 'undefined' && DATA && DATA.records && DATA.records.length) return ok(); } catch(e) {}
+        if (Date.now() - t0 > 150000) return no(new Error('DATA_NPI chưa nạp (mở tab BP CN triển khai để nạp)'));
+        setTimeout(chk, 800);
+      })();
+    });
+  }
+  function nkRows(t){
+    const val = (r,i) => { const c = r.c && r.c[i]; return c ? String(c.f!=null ? c.f : (c.v==null?'':c.v)) : ''; };
+    let data = (t.rows||[]).map(r => (r.c||[]).map((_,i) => val(r,i))), head = (t.cols||[]).map(c => String(c.label||'').trim());
+    if (head[0] !== 'Mã') { head = data[0] || []; data = data.slice(1); }
+    if (head[0] !== 'Mã' || head[9] !== 'Cập nhật lần cuối') throw new Error('Tab NHAT_KY_NGUON sai cấu trúc');
+    return data.filter(r => r[0]).map(r => ({ma:r[0], nhom:r[1], ten:r[2], luc:r[9], kq:r[10], vang:r[14], do:r[15]}));
+  }
+  function parseVN(s){ const m = String(s||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/); return m ? new Date(+m[3], +m[2]-1, +m[1], +(m[4]||0), +(m[5]||0)) : null; }
+  function nkDen(r){
+    const d = parseVN(r.luc), v = +r.vang || 0, dd = +r.do || 0;
+    if (/LỖI|LOI/i.test(r.kq)) return 'r';
+    if (!d) return v ? 'r' : 'n';
+    if (!v) return 'n';
+    const h = (Date.now() - d.getTime()) / 36e5;
+    return h <= v ? 'g' : h <= dd ? 'a' : 'r';
+  }
+
+  // ── chỉ số ──
+  function tStats(k, W){
+    const L = S.T[k]; if (!L) return null;
+    const a = W.a, b = W.b, asof = W.asof;
+    const fin = L.filter(x => inR(x.ht, a, b)), late = fin.filter(x => x.late);
+    const doneAt = x => x.ht ? x.ht <= asof : x.done;
+    const od = L.filter(x => x.kt && x.kt < asof && !doneAt(x));
+    const doneAll = L.filter(doneAt), lateAll = doneAll.filter(x => x.late);
+    const grp = {}; od.forEach(x => { grp[x.nhom] = (grp[x.nhom]||0) + 1; }); late.forEach(x => { grp[x.nhom] = (grp[x.nhom]||0) + 1; });
+    const ht = L.filter(x => x.nguon && nz(x.nguon) === 'hop tuan' && x.tg === W.tag);
+    return {total:L.length, done:doneAll.length, htPct:pct(doneAll.length, L.length), onAll:pct(doneAll.length - lateAll.length, doneAll.length),
+      fin:fin.length, late:late.length, on:pct(fin.length - late.length, fin.length), mt:fin.filter(x => x.mt).length, od, odN:od.length,
+      grp:Object.entries(grp).sort((x,y) => y[1]-x[1]), noPic:L.filter(x => !doneAt(x) && !x.pic).length,
+      giao:ht.length, giaoXong:ht.filter(doneAt).length, giaoQh:ht.filter(x => x.kt && x.kt < asof && !doneAt(x)).length, rows:L.allRows};
+  }
+  function bStats(W){
+    if (!S.B) return null;
+    const br = S.B.bravo.filter(x => inR(x.d, W.a, W.b)), q = br.filter(x => x.d >= FTR_FROM), ok = q.filter(x => x.sua <= 1).length;
+    const bad = q.filter(x => x.sua > 1), by = f => { const m = {}; bad.forEach(x => { const k = f(x); m[k] = (m[k]||0) + 1; }); const tot = {}; q.forEach(x => { const k = f(x); tot[k] = (tot[k]||0) + 1; });
+      return Object.entries(m).map(([k,v]) => ({k, v, t:tot[k], p:pct(v, tot[k])})).sort((x,y) => y.v-x.v); };
+    const nguoi = {}; br.forEach(x => { if (S.B.bulk && S.B.bulk.has(x.nguoi)) return; nguoi[x.nguoi] = (nguoi[x.nguoi]||0) + 1; });
+    return {n:br.length, q:q.length, ftr:pct(ok, q.length), bad:bad.length, kho:by(x => x.kho), cd:by(x => x.cd), nm:by(x => (x.kho.match(/^(GS\d|G\d\d|QV\d)/i)||['Khác'])[0].toUpperCase()),
+      nguoi:Object.entries(nguoi).sort((x,y) => y[1]-x[1])};
+  }
+  function eStats(W){
+    if (!S.B) return null;
+    const E = S.B.ecn, asof = W.asof;
+    const moi = E.filter(x => inR(x.ngay, W.a, W.b)), so = new Set(moi.map(x => x.so).filter(Boolean));
+    const ton = E.filter(x => x.ton > 0), qh = ton.filter(x => x.han && x.han < asof), soon = ton.filter(x => x.han && x.han >= asof && x.han <= addD(asof, 7));
+    const vuaHet = ton.filter(x => inR(x.han, W.a, addD(W.asof, -1)));
+    const byMa = {}; qh.forEach(x => { byMa[x.ma] = (byMa[x.ma]||0) + x.ton; });
+    const byKh = {}; qh.forEach(x => { const k = x.kh||'(trống)'; byKh[k] = byKh[k] || {pcs:0, n:0}; byKh[k].pcs += x.ton; byKh[k].n++; });
+    return {moiN:moi.length, so:so.size, ton:ton.length, qh, ma:new Set(qh.map(x => x.ma)).size, pcs:qh.reduce((s,x) => s + x.ton, 0), tien:qh.reduce((s,x) => s + (x.tien||0), 0),
+      noPa:qh.filter(x => !x.pa).length, noTn:qh.filter(x => !x.tn).length, noGia:qh.filter(x => !(x.gia > 0) && !(x.tien > 0)).length,
+      soon, soonPcs:soon.reduce((s,x) => s + x.ton, 0), vuaHet:vuaHet.length,
+      top:Object.entries(byMa).sort((x,y) => y[1]-x[1]).slice(0,5), kh:Object.entries(byKh).sort((x,y) => y[1].pcs-x[1].pcs)};
+  }
+  const NPI = () => { try { return (typeof DATA !== 'undefined' && DATA && DATA.records) || []; } catch(e) { return []; } };
+  const dk = r => { if (!r.dkht) return null; const v = typeof parseYMD === 'function' ? parseYMD(r.dkht) : NaN; const d = isNaN(v) ? pd(r.dkht) : new Date(v); return d ? d0(d) : null; };
+  const bg = r => (r.ngayBanGiao && !isNaN(r.ngayBanGiao)) ? d0(r.ngayBanGiao) : null;
+  const yc = r => (r.ngayYeuCau && !isNaN(r.ngayYeuCau)) ? d0(r.ngayYeuCau) : null;
+  function nStats(W){
+    const R = NPI(); if (!R.length) return null;
+    const asof = W.asof;
+    const nhan = R.filter(r => inR(yc(r), W.a, W.b)), giao = R.filter(r => inR(bg(r), W.a, W.b));
+    const qhL = R.filter(r => { const d = dk(r), g = bg(r), y = yc(r); return d && d < asof && (!g || g > asof) && (!y || y <= asof); });
+    const age = r => Math.round((asof - dk(r))/86400000);
+    const n = nhan.length;
+    const k1 = n ? Math.round(nhan.filter(recK1).length / n * 100) : null, k2 = n ? Math.round(nhan.filter(recK2).length / n * 100) : null, k4 = n ? Math.round(nhan.filter(recK4).length / n * 100) : null;
+    const k5s = nhan.map(r => calcK5Score(r.leadtime17)).filter(v => v !== null), k5 = k5s.length ? Math.round(k5s.reduce((a,b)=>a+b,0)/k5s.length) : null;
+    const lt18 = giao.map(r => r.leadtime18).filter(v => v > 0), lt17 = giao.map(r => r.leadtime17).filter(v => v > 0);
+    const daGiao = R.filter(r => { const g = bg(r); return g && g <= asof; }).length, tong = R.filter(r => { const y = yc(r); return !y || y <= asof; }).length;
+    const by = (L, f) => { const m = {}; L.forEach(r => { const k = f(r) || '(trống)'; m[k] = (m[k]||0) + 1; }); return Object.entries(m).sort((x,y) => y[1]-x[1]); };
+    // pass lần đầu LŨY KẾ = cùng cách tính ô "MẪU PASS LẦN ĐẦU" tab BP CN triển khai (pass1st / tổng YQ), tính đến mốc chốt tuần
+    const base = R.filter(r => { const y = yc(r); return !y || y <= asof; }), passOk = r => recK1(r) && bg(r) && bg(r) <= asof;
+    const phRe = /ok, khach hang da duyet|lam lai mau|ok, cong ty duyet|ok, khong can lam mau|^huy$|khach hang huy/, coPH = r => phRe.test(vnStr(r.tinhTrang));
+    const chuaPH = base.filter(r => { const g = bg(r); return g && g <= addD(asof, -14) && !coPH(r); });   // đã giao > 14 ngày mà tình trạng chưa ghi phản hồi KH
+    const luyPass = base.filter(passOk).length, luyPH = base.filter(coPH).length;
+    return {luy: base.length ? Math.round(luyPass / base.length * 100) : null, luyPass, luyN:base.length, luyPH, passPH: luyPH ? Math.round(luyPass / luyPH * 100) : null, chuaPH:chuaPH.length,
+      k1n: nhan.filter(recK1).length, nhanChuaPH: nhan.filter(r => !coPH(r)).length,
+      nhan:n, giao:giao.length, qh:qhL.length, a1:qhL.filter(r => age(r) <= 7).length, a2:qhL.filter(r => age(r) > 7 && age(r) <= 14).length, a3:qhL.filter(r => age(r) > 14).length,
+      k1, k2, k3:n ? 100 : null, k4, k5, kpi: n ? Math.round(k1*0.3 + k2*0.25 + 100*0.15 + k4*0.2 + (k5||0)*0.1) : null,
+      lt18:lt18.length ? lt18.reduce((a,b)=>a+b,0)/lt18.length : null, lt17:lt17.length ? lt17.reduce((a,b)=>a+b,0)/lt17.length : null,
+      tong, daGiao, qhKh:by(qhL, r => r.tenKH), qhPl:by(qhL, r => r.phanLoai), qhNm:by(qhL, r => r.nhaMay),
+      kh:by(R, r => r.tenKH), nm:by(R, r => r.nhaMay), future:R.filter(r => { const g = bg(r); return g && g > d0(new Date()); }).length};
+  }
+  function nmLead(){ const m = {}; NPI().forEach(r => { const k = r.nhaMay || 'Khác'; m[k] = m[k] || {n:0, s:0, c:0}; m[k].n++; if (r.leadtime18 > 0) { m[k].s += r.leadtime18; m[k].c++; } }); return m; }
+  function kStats(W){
+    if (!S.kba) return null;
+    const L = S.kba.filter(x => inR(x.d, W.a, W.b)), ph = L.reduce((s,x) => s + x.ph, 0), pm = L.filter(x => x.ma > 0).map(x => x.ph / x.ma);
+    return {luot:L.length, gio:ph/60, ptm:median(pm), den:mx(S.kba.map(x => x.d)), tong:S.kba.reduce((s,x) => s + x.ph, 0)/60, tu:S.kba.reduce((m,x) => (!m || x.d < m) ? x.d : m, null)};
+  }
+  const ty = v => v == null ? '–' : (v/1e9).toLocaleString('vi-VN', {maximumFractionDigits:2}) + ' tỷ';
+  const tr = v => v == null ? '–' : Math.round(v/1e6).toLocaleString('vi-VN') + ' tr';
+  const numv = v => v == null || v === '' ? null : (typeof v === 'number' ? v : (isNaN(parseFloat(String(v).replace(',', '.'))) ? null : parseFloat(String(v).replace(',', '.'))));
+  function g10(W){
+    const asof = W.asof, o = {};
+    if (S.tdh) {
+      const ds = S.tdh.map(p => { const han = pd(p.han), pct = numv(p.pct), xong = p.co === 'Hoàn thành' || p.warn === 'Đã đóng' || (pct != null && pct >= 1);
+        return {ma:p.ma, ten:p.ten, gd:p.gd, pct, tong:numv(p.tong), tk:numv(p.tk), han, xong, run: p.run === true || /^(x|true)$/i.test(String(p.run||'').trim()) /* sync ghi đúng/sai thành "x"/"" */, co:p.co, warn:p.warn, next:p.next, upd:pd(p.upd), tre: !xong && !!han && han < asof}; });
+      ds.forEach(p => { if (p.tre) p.warn = 'Trễ hạn'; });
+      ds.sort((a,b) => (b.tre - a.tre) || (a.xong - b.xong) || String(a.ma).localeCompare(String(b.ma)));
+      const co = ds.filter(p => p.tong && p.tk), upd = mx(ds.map(p => p.upd).filter(Boolean));
+      o.tdh = {ds, n:ds.length, dang:ds.filter(p => p.co === 'Đang triển khai').length, vuong:ds.filter(p => p.co === 'Vướng mắc').length, xong:ds.filter(p => p.xong).length, tre:ds.filter(p => p.tre),
+        dauTu:ds.reduce((s,p) => s + (p.tong||0), 0), tk:ds.reduce((s,p) => s + (p.tk||0), 0), tkRun:ds.filter(p => p.run).reduce((s,p) => s + (p.tk||0), 0),
+        dauTuCo:co.reduce((s,p) => s + p.tong, 0), tkCo:co.reduce((s,p) => s + p.tk, 0), upd, cu: !upd || (asof - upd)/86400000 > 14};
+    }
+    if (S.kh) {
+      const D = S.kh, ngay = pd(D.simDate), tasks = D.tasks || [], leaf = tasks.filter(t => t.lvl === 3);
+      const xong = t => t.st === 'Hoàn thành' || (+t.pct||0) >= 1, qh = t => !xong(t) && pd(t.due) && pd(t.due) < asof;
+      o.kh = {ngay, cu: !ngay || (asof - ngay)/86400000 > 7, overall:(+D.overall||0)*100, n:leaf.length, xong:leaf.filter(xong).length, qh:leaf.filter(qh).length,
+        muc:tasks.filter(t => t.lvl === 1).map(m => { const L = leaf.filter(t => String(t.code).indexOf(m.code + '.') === 0); return {name:m.name, owner:m.owner, due:pd(m.due), pct:(+m.pct||0)*100, n:L.length, xong:L.filter(xong).length, qh:L.filter(qh).length}; }),
+        duan:(D.projects||[]).filter(p => p && p.name)};
+    }
+    if (S.vd) {
+      const tt = {}; S.vd.forEach(x => { const k = x.trangThai || '(trống)'; tt[k] = (tt[k]||0) + 1; });
+      o.vd = {n:S.vd.length, tt:Object.entries(tt).sort((a,b) => b[1]-a[1]), qh:S.vd.filter(x => !/done|hoàn thành|đóng/i.test(String(x.trangThai||'')) && pd(x.deadline) && pd(x.deadline) < asof)};
+    }
+    return (o.tdh || o.kh || o.vd) ? o : null;
+  }
+  function fresh(){
+    const t = d0(new Date()), o = {};
+    const tk = []; BP.forEach(b => { if (S.T[b.k]) tk.push(mx(S.T[b.k].map(x => x.ht).filter(x => x && x <= t))); });
+    o.task = mx(tk.filter(Boolean));
+    if (S.B) { o.bravo = S.B.fresh.bravo; o.ecn = S.B.fresh.ecn; }
+    o.npi = mx(NPI().map(yc).filter(x => x && x <= t));
+    o.kba = S.kba ? mx(S.kba.map(x => x.d)) : null;
+    return o;
+  }
+
+  // ── đèn ──
+  // Xanh đạt · Vàng chưa đạt nhưng cải thiện · Đỏ chưa đạt và xấu đi · Xám chưa có dữ liệu / dữ liệu cũ hơn 3 ngày
+  function den(K, v, p){
+    if (v == null) return 'n';
+    if (K.mt != null) { const dat = K.up ? v >= K.mt : v <= K.mt; if (dat) return 'g'; if (p == null) return 'r'; return (K.up ? v > p : v < p) ? 'a' : 'r'; }
+    if (K.kieu === 'giam') { if (p == null) return 'a'; return v < p ? 'g' : v === p ? 'a' : 'r'; }
+    if (p && v < p * 0.7) return 'a';
+    return 'g';
+  }
+  const DEN_TXT = {g:'🟢 Xanh', a:'🟡 Vàng', r:'🔴 Đỏ', n:'⚪ Xám'};
+  function KPIS(){
+    return [
+      {id:'dlFin', ten:'Việc hoàn thành – BP Dữ liệu CN', src:'task', up:true, v:W => { const s = tStats('data', W); return s && s.fin; }, f:fmt, mtTxt:'theo dõi'},
+      {id:'dlOn', ten:'Đúng hạn – BP Dữ liệu CN', src:'task', up:true, mt:MT.ontime, v:W => { const s = tStats('data', W); return s && s.fin ? s.on : null; }, f:fp, mtTxt:'≥ ' + MT.ontime + '%*'},
+      {id:'ftr', ten:'Khai báo Bravo đúng lần đầu', src:'bravo', up:true, mt:MT.ftr, v:W => { const s = bStats(W); return s && s.q ? s.ftr : null; }, f:fp, mtTxt:'≥ ' + MT.ftr + '%*'},
+      {id:'ecn', ten:'ECN quá hạn còn tồn (mã)', src:'ecn', kieu:'giam', v:W => { const s = eStats(W); return s && s.ma; }, f:fmt, mtTxt:'giảm hằng tuần',
+        sub:W => { const s = eStats(W); return s ? fmt(s.pcs) + ' pcs · ' + fmt(s.qh.length) + ' dòng' : ''; }},
+      {id:'mauQh', ten:'Mẫu quá hạn (chưa giao, quá DKHT)', src:'npi', up:false, mt:0, v:W => { const s = nStats(W); return s && s.qh; }, f:fmt, mtTxt:'0'},
+      {id:'mauDh', ten:'Mẫu – đúng hạn (KPI tuần)', src:'npi', up:true, mt:MT.mauDh, v:W => { const s = nStats(W); return s && s.k2; }, f:fp, mtTxt:'≥ ' + MT.mauDh + '%*'},
+      {id:'mauPass', ten:'Mẫu – pass lần đầu (lũy kế, như tab BP CN triển khai)', src:'npi', up:true, mt:MT.mauPass, v:W => { const s = nStats(W); return s && s.luy; }, f:fp, mtTxt:'≥ ' + MT.mauPass + '%*',
+        sub:W => { const s = nStats(W); return s ? fmt(s.luyPass) + '/' + fmt(s.luyN) + ' YQ · tuần ' + W.sh + ': ' + fmt(s.k1n) + '/' + fmt(s.nhan) + ' YC nhận (' + fmt(s.nhanChuaPH) + ' chưa có phản hồi KH)' : ''; }},
+      {id:'devOn', ten:'BP Phát triển CN – đúng hạn (lũy kế)', src:'task', up:true, mt:MT.devOn, v:W => { const s = tStats('dev', W); return s && s.done ? s.onAll : null; }, f:fp, mtTxt:'≥ ' + MT.devOn + '%*'},
+    ];
+  }
+  function kpiRow(K, W, F){
+    const ws = weeksBack(W, 9), vals = ws.map(w => { try { return K.v(w); } catch(e) { return null; } });
+    const v = vals[8], p = vals[7], pp = vals[6];
+    const fr = F[K.src], stale = !fr || (W.asof - fr)/86400000 > STALE;
+    let r = stale ? 'n' : den(K, v, p);
+    const rPrev = den(K, p, pp);
+    return {K, v, p, r, do2: r === 'r' && rPrev === 'r', spark:vals.slice(1), lbs:ws.slice(1).map(w => w.sh), stale, fr, sub:K.sub ? K.sub(W) : ''};
+  }
+
+  // ── vẽ ──
+  function spark(vals, lbs, color){
+    const v = vals.map(x => x == null ? null : +x), ok = v.filter(x => x != null);
+    if (ok.length < 2) return '<div class="bct-sp-na">chưa đủ 2 tuần dữ liệu</div>';
+    const W = 150, H = 34, lo = Math.min(...ok), hi = Math.max(...ok), rg = hi - lo || 1;
+    const xs = i => 4 + i * (W - 8) / (v.length - 1), ys = x => H - 4 - (x - lo) / rg * (H - 10);
+    let d = '', on = false;
+    v.forEach((x,i) => { if (x == null) { on = false; return; } d += (on ? 'L' : 'M') + xs(i).toFixed(1) + ' ' + ys(x).toFixed(1) + ' '; on = true; });
+    const li = v.length - 1;
+    return '<svg class="bct-sp" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><title>' + esc(lbs.map((l,i) => l + ': ' + (v[i]==null?'–':f1(v[i]))).join(' · ')) + '</title>'
+      + '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2"/>' + (v[li] != null ? '<circle cx="' + xs(li) + '" cy="' + ys(v[li]) + '" r="3" fill="' + color + '"/>' : '') + '</svg>';
+  }
+  // biểu đồ cột (+ đường tuỳ chọn) theo tuần — SVG, có nhãn giá trị, không đè nhau (nhãn chỉ trên cột, cỡ theo bề rộng)
+  function chart(lbs, bars, line, opt){
+    opt = opt || {};
+    const W = 560, H = 190, L = 34, R = line ? 34 : 10, T = 18, B = 26, n = lbs.length, gw = (W - L - R) / n, nb = bars.length, bw = Math.min(26, (gw - 8) / nb);
+    // có đường → cột chiếm dải dưới (~60%), đường chiếm dải trên (~28%) để nhãn hai lớp không đè nhau
+    const bmax = Math.max(1, ...bars.flatMap(s => s.v.map(x => x || 0))) * (line ? 1.75 : 1.15);
+    const lv = line ? line.v.filter(x => x != null).concat(line.mt != null ? [line.mt] : []) : [];
+    const lo = lv.length ? Math.min(...lv) : 0, hi = lv.length ? Math.max(...lv) : 1, band = (H - T - B) * 0.28;
+    const y = x => T + (H - T - B) * (1 - x / bmax), yl = x => T + 6 + band * (1 - (hi > lo ? (x - lo) / (hi - lo) : 0.5));
+    let s = '<svg class="bct-ch" viewBox="0 0 ' + W + ' ' + H + '">';
+    for (let i = 0; i <= 4; i++) { const yy = T + (H - T - B) * i / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E6EEE9"/>'; }
+    lbs.forEach((lb, i) => {
+      const x0 = L + gw * i + (gw - bw * nb) / 2;
+      bars.forEach((b, j) => { const v = b.v[i]; if (v == null) return; const x = x0 + j * bw, yy = y(v);
+        s += '<rect x="' + (x+1) + '" y="' + yy + '" width="' + (bw-2) + '" height="' + (H - B - yy) + '" rx="2" fill="' + b.c + '"/>';
+        const fs = Math.max(8, Math.min(11, bw * 0.75)), txt = (b.f || fmt)(v);
+        if (txt.length * fs * 0.6 <= bw + 2) s += '<text x="' + (x + bw/2) + '" y="' + (yy - 3) + '" font-size="' + fs + '" text-anchor="middle" fill="' + b.c + '" font-weight="700">' + esc(txt) + '</text>';
+        else s += '<text transform="translate(' + (x + bw/2 + fs*0.35) + ',' + (yy - 3) + ') rotate(-90)" font-size="' + fs + '" fill="' + b.c + '" font-weight="700">' + esc(txt) + '</text>'; });
+      s += '<text x="' + (L + gw * i + gw/2) + '" y="' + (H - 8) + '" font-size="10" text-anchor="middle" fill="#5A6B62">' + esc(lb) + '</text>';
+    });
+    if (line) {
+      let d = '', on = false;
+      line.v.forEach((v,i) => { if (v == null) { on = false; return; } const x = L + gw * i + gw/2; d += (on ? 'L' : 'M') + x.toFixed(1) + ' ' + yl(v).toFixed(1) + ' '; on = true; });
+      s += '<path d="' + d + '" fill="none" stroke="' + line.c + '" stroke-width="2.2"/>';
+      line.v.forEach((v,i) => { if (v == null) return; const x = L + gw * i + gw/2; s += '<circle cx="' + x + '" cy="' + yl(v) + '" r="3.2" fill="' + line.c + '"/><text x="' + x + '" y="' + (yl(v) - 6) + '" font-size="9.5" text-anchor="middle" fill="' + line.c + '" font-weight="700">' + esc((line.f||f1)(v)) + '</text>'; });
+      if (line.mt != null) { const yy = yl(line.mt); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + line.c + '" stroke-dasharray="4 3" opacity=".6"/><text x="' + (W - R + 2) + '" y="' + (yy + 3) + '" font-size="9" fill="' + line.c + '">MT</text>'; }
+    }
+    s += '</svg><div class="bct-lg">' + bars.map(b => '<span><i style="background:' + b.c + '"></i>' + esc(b.n) + '</span>').join('') + (line ? '<span><i style="background:' + line.c + ';height:3px"></i>' + esc(line.n) + '</span>' : '') + '</div>';
+    return s;
+  }
+  const pill = r => '<span class="bct-pill ' + r + '">' + DEN_TXT[r] + '</span>';
+  const tbl = (head, rows, cls) => '<div class="bct-tw"><table class="bct-t ' + (cls||'') + '"><thead><tr>' + head.map(h => '<th' + (/^#|^n:/.test(h) ? ' class="n"' : '') + '>' + esc(h.replace(/^n:/,'')) + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+  const td = (v, n) => '<td' + (n ? ' class="n"' : '') + '>' + v + '</td>';
+  const cmp = (v, p, f, up) => { if (v == null || p == null) return '<span class="bct-dt">–</span>'; const d = v - p; if (Math.abs(d) < 0.05) return '<span class="bct-dt">= tuần trước</span>';
+    const good = up == null ? '' : ((d > 0) === up ? ' up' : ' down'); return '<span class="bct-dt' + good + '">' + (d > 0 ? '▲ ' : '▼ ') + (f === fp ? f1(Math.abs(d)) + ' điểm %' : fmt(Math.abs(d))) + '</span>'; };
+  const sec = (id, title, sub, body) => '<section class="bct-card" id="' + id + '"><h3>' + title + (sub ? ' <small>' + sub + '</small>' : '') + '</h3>' + body + '</section>';
+  const nd = (txt, hd) => '<div class="bct-nd"><b>Nhận định:</b> ' + txt + '</div>' + (hd && hd.length ? '<div class="bct-hd"><b>Hành động:</b><ul>' + hd.map(h => '<li>' + h.t + ' — <i>' + esc(h.o) + '</i> · hạn ' + esc(h.h) + '</li>').join('') + '</ul></div>' : '');
+  const XAM = t => '<div class="bct-xam">⚪ Chưa cập nhật dữ liệu' + (t ? ' — ' + esc(t) : '') + '</div>';
+
+  // ── NHẬN ĐỊNH & CÔNG VIỆC THEO BỘ PHẬN (anh yêu cầu 15/11: tham khảo khối B tab Họp tuần, có phân tích vấn đề tuần trước) ──
+  const doneAt = (x, d) => x.ht ? x.ht <= d : x.done;
+  const strip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '');
+  const TOT_CAO = {on:1, ftr:1, pass:1, devon:1};             // chỉ số càng cao càng tốt; còn lại càng thấp càng tốt
+  function bpIssues(k, W){
+    const s = tStats(k, W); if (!s) return null;
+    const L = [];
+    if (s.odN) L.push({k:'od', t:fmt(s.odN) + ' việc quá hạn đang mở', v:s.odN});
+    if (s.grp[0]) L.push({k:'nhom:' + s.grp[0][0], t:'nhóm "' + s.grp[0][0] + '" có ' + fmt(s.grp[0][1]) + ' việc trễ / quá hạn', v:s.grp[0][1]});
+    if (s.fin && s.on < MT.ontime) L.push({k:'on', t:'đúng hạn tuần ' + fp(s.on) + ' < ' + MT.ontime + '%*', v:s.on});
+    if (s.noPic) L.push({k:'nopic', t:fmt(s.noPic) + ' việc đang mở chưa có PIC', v:s.noPic});
+    if (s.giaoQh) L.push({k:'giaoqh', t:fmt(s.giaoQh) + ' việc giao tại họp đã quá hạn', v:s.giaoQh});
+    if (k === 'data') { const B = bStats(W), E = eStats(W);
+      if (B && B.q && B.ftr < MT.ftr) L.push({k:'ftr', t:'Bravo đúng lần đầu ' + fp(B.ftr) + ' < ' + MT.ftr + '%*', v:B.ftr});
+      if (E && E.ma) L.push({k:'ecn', t:'ECN quá hạn còn tồn ' + fmt(E.ma) + ' mã / ' + fmt(E.pcs) + ' pcs', v:E.ma}); }
+    if (k === 'spmnpi') { const N = nStats(W);
+      if (N && N.qh) L.push({k:'mauqh', t:'mẫu quá hạn ' + fmt(N.qh) + ' (' + fmt(N.a3) + ' mẫu > 14 ngày)', v:N.qh});
+      if (N && N.luy != null && N.luy < MT.mauPass) L.push({k:'pass', t:'pass lần đầu lũy kế ' + fp(N.luy) + ' < ' + MT.mauPass + '%*', v:N.luy}); }
+    if (k === 'dev' && s.done && s.onAll < MT.devOn) L.push({k:'devon', t:'đúng hạn lũy kế ' + fp(s.onAll) + ' < ' + MT.devOn + '%*', v:s.onAll});
+    return {s, L};
+  }
+  function ndbp(W, P, hanD, hanGapD){
+    const out = [], tong = {xl:0, ton:0, moi:0};
+    BP.forEach(b => {
+      const I = bpIssues(b.k, W), IP = bpIssues(b.k, P);
+      if (!I) { out.push({b, xam:S.err[b.k]}); return; }
+      const s = I.s, p = IP ? IP.s : null, pL = IP ? IP.L : [];
+      // vấn đề tuần trước → tuần này
+      const so = [];
+      pL.forEach(x => { const y = I.L.find(z => z.k === x.k);
+        if (!y) { so.push({c:'xl', t:x.t}); tong.xl++; return; }
+        const tot = TOT_CAO[x.k] ? y.v > x.v : y.v < x.v, xau = TOT_CAO[x.k] ? y.v < x.v : y.v > x.v;
+        so.push({c:'ton', t:y.t + ' (tuần trước: ' + x.t + ')', d:tot ? 'up' : xau ? 'down' : ''}); tong.ton++; });
+      I.L.filter(x => !pL.some(z => z.k === x.k)).forEach(x => { so.push({c:'moi', t:x.t}); tong.moi++; });
+      // việc quá hạn mang sang từ tuần trước
+      const pOd = p ? p.od : [], dong = pOd.filter(t => doneAt(t, W.asof)), con = pOd.filter(t => !doneAt(t, W.asof)).sort((a,c) => a.kt - c.kt);
+      const moiOd = s.od.filter(t => pOd.indexOf(t) < 0);
+      // dự án / việc ưu tiên trọng điểm
+      const td = {}; S.T[b.k].filter(t => /trong diem/.test(nz(t.ut)) && !doneAt(t, W.asof)).forEach(t => { const kk = t.duan || t.nhom; td[kk] = td[kk] || {mo:0, qh:0}; td[kk].mo++; if (t.kt && t.kt < W.asof) td[kk].qh++; });
+      const tdL = Object.entries(td).sort((x,y) => y[1].qh - x[1].qh || y[1].mo - x[1].mo).slice(0,3);
+      // đánh giá
+      const xauDi = p && (s.odN > p.odN || (s.fin && p.fin && s.on < p.on - 0.05)), caiThien = p && (s.odN < p.odN || (s.fin && p.fin && s.on > p.on + 0.05));
+      const r = !I.L.length ? 'g' : xauDi ? 'r' : 'a';
+      const xet = !p ? '' : xauDi && caiThien ? 'Có mặt tốt lên, có mặt xấu đi' : xauDi ? 'Xấu đi so tuần trước' : caiThien ? 'Cải thiện so tuần trước' : 'Giữ nguyên so tuần trước';
+      const dg = 'Tuần ' + W.sh + ': xong ' + fmt(s.fin) + ' việc' + (p ? ' (tuần trước ' + fmt(p.fin) + ')' : '') + (s.fin ? ', đúng hạn ' + fp(s.on) : '') + '; quá hạn đang mở ' + fmt(s.odN) + (p ? ' (cuối ' + P.sh + ': ' + fmt(p.odN) + ')' : '') + '.'
+        + (pOd.length ? ' ' + fmt(dong.length) + '/' + fmt(pOd.length) + ' việc quá hạn từ tuần trước đã đóng, ' + fmt(moiOd.length) + ' việc mới quá hạn.' : '') + (xet ? ' → <b>' + xet + '</b>.' : '');
+      // công việc đề xuất (bấm ➕ để điền sẵn vào mục D tab Họp tuần)
+      const cv = [];
+      if (con.length) { const o = con[0]; cv.push({nd:'Đóng ' + fmt(con.length) + ' việc quá hạn từ tuần trước còn mở' + (o ? ' (lâu nhất: "' + o.nd.slice(0,70) + '", quá ' + fmt((W.asof - o.kt)/86400000) + ' ngày)' : ''), ket:'Mỗi việc có mốc mới đã thống nhất hoặc kết thúc', hd:hanD, ut:'Ưu tiên 1'}); }
+      if (moiOd.length >= 3) cv.push({nd:'Rà ' + fmt(moiOd.length) + ' việc mới quá hạn trong tuần ' + W.sh + ', chốt mốc mới', ket:'Không phát sinh thêm việc quá hạn', hd:hanD, ut:'Ưu tiên 1'});
+      if (s.grp[0] && s.grp[0][1] >= 3) cv.push({nd:'Tìm nguyên nhân nhóm "' + s.grp[0][0] + '" (' + fmt(s.grp[0][1]) + ' việc trễ / quá hạn): tải việc, phụ thuộc đầu vào, ước lượng hạn', ket:'Có biện pháp cho nhóm việc trễ nhiều nhất', hd:hanD, ut:'Ưu tiên 1'});
+      if (s.noPic) cv.push({nd:'Bổ sung PIC cho ' + fmt(s.noPic) + ' việc đang mở chưa có người phụ trách', ket:'100% việc mở có PIC', hd:hanGapD, ut:'Ưu tiên 2'});
+      const lech = S.T[b.k].filter(t => t.lechTT).length; if (lech) cv.push({nd:'Cập nhật cột Tình trạng = "Hoàn thành" cho ' + fmt(lech) + ' việc đã có ngày hoàn thành thực tế', ket:'Tab Họp tuần và Báo cáo tuần ra cùng % hoàn thành', hd:hanGapD, ut:'Ưu tiên 2'});
+      if (s.giaoQh) cv.push({nd:'Hoàn thành ' + fmt(s.giaoQh) + ' việc giao tại họp đã quá hạn', ket:'Việc giao tại họp đóng đúng hạn', hd:hanGapD, ut:'Ưu tiên 1'});
+      I.L.forEach(x => {
+        if (x.k === 'ecn') { const E = eStats(W); cv.push({nd:'ECN quá hạn ' + fmt(E.ma) + ' mã / ' + fmt(E.pcs) + ' pcs: chốt đầu mối + phương án cho ' + E.top.length + ' mã tồn lớn nhất (' + E.top.map(([m]) => m).join(', ') + ')', ket:'Số mã ECN quá hạn giảm so tuần ' + W.sh, hd:hanGapD, ut:'Ưu tiên trọng điểm'}); }
+        if (x.k === 'ftr') { const B = bStats(W); cv.push({nd:'Rà ' + fmt(B.bad) + ' mã Bravo sửa > 1 lần trong tuần, hướng dẫn lại theo lỗi lặp', ket:'Đúng lần đầu ≥ ' + MT.ftr + '%', hd:hanD, ut:'Ưu tiên 1'}); }
+        if (x.k === 'mauqh') { const N = nStats(W); cv.push({nd:'Kế hoạch phục hồi ' + fmt(N.qh) + ' mẫu quá hạn, ưu tiên ' + fmt(N.a3) + ' mẫu quá trên 14 ngày', ket:'Mẫu quá hạn giảm so tuần ' + W.sh, hd:hanD, ut:'Ưu tiên trọng điểm'}); }
+        if (x.k === 'pass') { const N = nStats(W); if (N.chuaPH) cv.push({nd:'Cập nhật phản hồi khách hàng cho ' + fmt(N.chuaPH) + ' mẫu đã giao trên 14 ngày (cột Tình trạng mẫu)', ket:'Pass lần đầu tính đúng trên mẫu đã có phản hồi', hd:hanGapD, ut:'Ưu tiên 1'}); }
+        if (x.k === 'devon') cv.push({nd:'Rà kế hoạch các việc đang trễ, chốt lại hạn khả thi (đúng hạn lũy kế ' + fp(s.onAll) + ')', ket:'Đúng hạn lũy kế tăng dần về ' + MT.devOn + '%', hd:hanD, ut:'Ưu tiên 1'});
+      });
+      tdL.filter(([,v]) => v.qh).forEach(([kk,v]) => cv.push({nd:'Việc trọng điểm "' + kk + '": ' + fmt(v.qh) + '/' + fmt(v.mo) + ' việc đang mở đã quá hạn — chốt mốc mới', ket:'Dự án trọng điểm về đúng tiến độ', hd:hanD, ut:'Ưu tiên trọng điểm', duan:kk}));
+      if (!cv.length) cv.push({nd:'Duy trì tiến độ, theo dõi việc trọng điểm', ket:'', hd:hanD, ut:'Ưu tiên 2'});
+      out.push({b, s, p, r, so, dong, con, moiOd, pOd, tdL, dg, cv:cv.slice(0,6)});
+    });
+    return {out, tong};
+  }
+  function giaoBtn(o){ S.giaoL.push(o); return '<button type="button" class="bct-giao" title="Điền sẵn vào mục Giao việc tuần (bên dưới) — anh kiểm tra rồi bấm Giao việc" onclick="BCT.giao(' + (S.giaoL.length - 1) + ')">➕ Giao</button>'; }
+
+  // ── KẾT LUẬN HỌP + BÁO CÁO / INFOGRAPHIC / BIÊN BẢN TRÊN DRIVE (như 9.12 GS6 Control Tower) ──
+  // Anh chốt 15/11/2026: (1) thư mục Drive SPM_BAO_CAO_TUAN "ai có link đều xem"; (3) biên bản họp file riêng; (4) khóa PIN khi lưu kết luận.
+  // API riêng SPM_BCT_API (Apps Script, BAO CAO TUAN\BCT_XUAT\SPM_BCT_API.gs): GET JSONP đọc công khai kết luận + danh sách file;
+  // POST checkPin / saveConclusion bắt buộc PIN (băm ở máy chủ, không có trong trang). Link file KHÔNG dán tay: Claude dựng file,
+  // anh duyệt, chép vào thư mục → API đọc tên file GSP_OPS_<BaoCaoTuan|InfographicBaoCaoTuan|BienBanHopTuan>_Wxx_KhoiCNKT_<ngày họp>_vN.
+  const API_MAC_DINH = 'https://script.google.com/macros/s/AKfycbyLVr-15H2A-MRvTrI54H0ibvBUGiQP0Nb7LKqIF0e9CGWMjuk56DzTPsOx4yeHNssD/exec';   // SPM_BCT_API (Apps Script của anh, triển khai 15/11/2026)
+  const apiUrl = () => String(window.BCT_API_URL || API_MAC_DINH).trim();
+  function loadApi(){
+    return new Promise(ok => {
+      const u = apiUrl(); if (!u) return ok({loi:'chưa triển khai API báo cáo tuần (SPM_BCT_API)'});
+      const cb = 'bctapi_' + Math.random().toString(36).slice(2), s = document.createElement('script'); let done = false, to = null;
+      const fin = v => { if (done) return; done = true; clearTimeout(to); try { delete window[cb]; } catch(e) { window[cb] = undefined; } s.remove(); ok(v); };
+      to = setTimeout(() => fin({loi:'API báo cáo tuần không phản hồi (40 giây)'}), 40000);
+      window[cb] = d => fin(d && d.ok ? d : {loi:(d && d.error) || 'API báo cáo tuần báo lỗi'});
+      s.onerror = () => fin({loi:'không kết nối được API báo cáo tuần'});
+      s.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'callback=' + cb + '&_=' + Date.now(); document.head.appendChild(s);
+    });
+  }
+  async function apiPost(body){
+    if (!apiUrl()) throw new Error('chưa triển khai API báo cáo tuần');
+    const r = await fetch(apiUrl(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)});
+    let j; try { j = JSON.parse(await r.text()); } catch(e) { throw new Error('API trả về không hợp lệ'); }
+    if (!j || !j.ok) throw new Error((j && j.error) || 'API báo lỗi');
+    return j;
+  }
+  const API_OK = () => S.api && !S.api.loi;
+  const klOf = tag => API_OK() ? (S.api.reports || []).filter(r => r.Tuan === tag)[0] || null : null;
+  const vnum = v => String(v || '0').split('.').map(Number);
+  const verCmp = (a,b) => { const x = vnum(a.ver), y = vnum(b.ver); return (y[0]-x[0]) || ((y[1]||0)-(x[1]||0)); };
+  const filesOf = (tag, loai) => (API_OK() ? S.api.files || [] : []).filter(f => f.week === tag && f.loai === loai).sort(verCmp);
+  const duThao = v => /^0\./.test(String(v || ''));
+  const pillV = v => duThao(v) ? '<span class="bct-pill a">dự thảo</span>' : '<span class="bct-pill g">chính thức</span>';
+  const thumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 800);
+  const taiVe = id => 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id);
+  const tenFile = (loai, W, ver, ext) => 'GSP_OPS_' + loai + '_' + W.sh + '_KhoiCNKT_' + ngayHop(W) + '_v' + ver + '.' + ext;
+  const ngayHop = W => { const d = addD(W.b, 1); return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()); };   // họp sáng thứ 2 sau tuần báo cáo
+  function infoOf(tag){
+    const F = filesOf(tag, 'info'); if (!F.length) return null;
+    const v = F[0].ver, cung = F.filter(f => f.ver === v);
+    const png = cung.filter(f => /image\//.test(f.mime || '') || /\.(png|jpe?g)$/i.test(f.name))[0], pdf = cung.filter(f => /pdf/.test(f.mime || '') || /\.pdf$/i.test(f.name))[0];
+    return png || pdf ? {png, pdf, ver:v, cap:(png || pdf).updated || ''} : null;
+  }
+  function lk(f, t){ return f ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener"><b>' + t + ' v' + esc(f.ver || '?') + '</b></a> ' + pillV(f.ver) : '<span class="bct-g">–</span>'; }
+  function parseKL(txt){
+    const o = {lines:[]};
+    String(txt || '').split('\n').forEach(l => { const t = l.trim(); if (!t) return;
+      const p = t.replace(/^[-•*\d.)\s]+/, '').split(/\s+[·|]\s+/); o.lines.push({nd:p[0] || t, o:p[1] || '', h:p[2] || ''}); });
+    return o;
+  }
+  function bpTuTen(s){ const x = nz(s); return /du lieu|dlcn/.test(x) ? 'data' : /thiet ke|che ban/.test(x) ? 'thietke' : /trien khai|toi uu|npi/.test(x) ? 'spmnpi' : /phat trien|ung dung/.test(x) ? 'dev' : ''; }
+  // dải trạng thái tuần: ① dự thảo → ② kết luận → ③ chính thức
+  function buoc(W){
+    if (!API_OK()) return '<div class="bct-buoc"><div class="n"><b>Kết luận &amp; tài liệu tuần</b><span>' + esc(S.api ? S.api.loi : 'đang tải…') + '</span></div></div>';
+    const bc = filesOf(W.tag, 'baocao'), K = klOf(W.tag), du = bc.filter(f => duThao(f.ver))[0], ch = bc.filter(f => !duThao(f.ver))[0];
+    const cu = ch && K && String(K.LuuLuc || '') > String(ch.updated || '') + ':59';   // kết luận sửa sau bản chính thức
+    const it = [
+      [du || ch ? 'g' : 'n', '① Dự thảo trước họp', du ? 'v' + du.ver + ' · ' + du.updated : ch ? 'đã có bản chính thức' : 'chưa có — yêu cầu Claude "chạy báo cáo tuần ' + W.sh + '"'],
+      [K ? 'g' : 'n', '② Kết luận họp', K ? 'lưu ' + String(K.LuuLuc).slice(0,16) + ' · ' + K.LuuBoi + (+K.SoLan > 1 ? ' (lần ' + K.SoLan + ')' : '') : 'chưa lưu — nhập ở mục Kết luận họp (cần mã PIN)'],
+      [ch && !cu ? 'g' : K ? 'a' : 'n', '③ Báo cáo chính thức', ch ? 'v' + ch.ver + ' · ' + ch.updated + (cu ? ' — kết luận đã sửa sau bản này, yêu cầu Claude chạy lại' : '') : K ? 'đã có kết luận — yêu cầu Claude "chạy báo cáo tuần chính thức ' + W.sh + '"' : 'sau khi lưu kết luận họp']];
+    return '<div class="bct-buoc">' + it.map(x => '<div class="' + x[0] + '"><b>' + (x[0] === 'g' ? '✅ ' : x[0] === 'a' ? '⏳ ' : '○ ') + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></div>').join('') + '</div>';
+  }
+  // khung infographic của tuần đang xem (ngay dưới trang 1)
+  function infoThe(W){
+    if (!API_OK()) return '';
+    const I = infoOf(W.tag);
+    if (!I) return '<div class="bct-infotrong">🖼 Chưa có infographic ' + esc(W.sh) + ' trên Drive — yêu cầu Claude "chạy báo cáo tuần ' + esc(W.sh) + '" (dự thảo v0.1); sau họp chạy lại bản chính thức v1.0, dashboard tự hiện.</div>';
+    return '<div class="bct-infothe">' + (I.png ? '<img src="' + esc(thumb(I.png.id, 900)) + '" alt="Infographic ' + esc(W.sh) + '" loading="lazy" title="Bấm để xem lớn" onclick="BCT.infoMo(\'' + esc(W.tag) + '\')">' : '')
+      + '<div><div class="tt">🖼 Infographic ' + esc(W.sh) + ' – v' + esc(I.ver) + ' ' + (duThao(I.ver) ? '<span class="bct-pill a">bản trước họp</span>' : '<span class="bct-pill g">bản chốt sau họp</span>') + '</div>'
+      + '<div class="bct-g">Cập nhật ' + esc(I.cap) + (I.png ? '' : ' · chỉ có PDF') + ' · tóm tắt 1 trang cho Ban điều hành · C3</div>'
+      + '<div class="bct-lks"><button type="button" class="bct-btn p" onclick="BCT.infoMo(\'' + esc(W.tag) + '\')">🔍 Xem lớn</button>' + nutTai(I)
+      + '<a class="bct-btn" href="' + esc((I.pdf || I.png).url) + '" target="_blank" rel="noopener">↗ Mở trên Drive</a></div></div></div>';
+  }
+  function nutTai(I){ return (I.png ? '<a class="bct-btn" href="' + esc(taiVe(I.png.id)) + '" target="_blank" rel="noopener">⬇ PNG</a>' : '') + (I.pdf ? '<a class="bct-btn" href="' + esc(taiVe(I.pdf.id)) + '" target="_blank" rel="noopener">⬇ PDF</a>' : ''); }
+  function infoTuan(){ const M = {}; (API_OK() ? S.api.files || [] : []).forEach(f => { if (f.loai === 'info') M[f.week] = 1; }); return Object.keys(M).sort(); }
+  function infoMo(tag){
+    const I = infoOf(tag); if (!I) return; infoDong();
+    const ds = infoTuan(), i = ds.indexOf(tag), tr = i > 0 ? ds[i-1] : '', sa = i >= 0 && i < ds.length - 1 ? ds[i+1] : '';
+    const m = document.createElement('div'); m.id = 'bct-infm'; m.className = 'bct-infm';
+    m.innerHTML = '<div class="bar"><b>🖼 Infographic ' + esc(tag.slice(5)) + ' – v' + esc(I.ver) + '</b>'
+      + '<button type="button" class="bct-btn" ' + (tr ? 'onclick="BCT.infoMo(\'' + tr + '\')"' : 'disabled') + '>‹ Tuần trước</button>'
+      + '<button type="button" class="bct-btn" ' + (sa ? 'onclick="BCT.infoMo(\'' + sa + '\')"' : 'disabled') + '>Tuần sau ›</button>' + nutTai(I)
+      + '<a class="bct-btn" href="' + esc((I.pdf || I.png).url) + '" target="_blank" rel="noopener">↗ Drive</a><button type="button" class="bct-btn p" onclick="BCT.infoDong()">✕ Đóng (Esc)</button></div>'
+      + (I.png ? '<img src="' + esc(thumb(I.png.id, 2400)) + '" alt="Infographic">' : '<iframe src="' + esc(String(I.pdf.url).replace(/\/view.*$/, '/preview')) + '"></iframe>');
+    m.addEventListener('click', e => { if (e.target === m) infoDong(); });
+    m.dataset.tr = tr; m.dataset.sa = sa;
+    document.body.appendChild(m);
+  }
+  function infoDong(){ const m = $('bct-infm'); if (m) m.remove(); }
+  document.addEventListener('keydown', e => { const m = $('bct-infm'); if (!m) return; if (e.key === 'Escape') infoDong();
+    else if (e.key === 'ArrowLeft' && m.dataset.tr) infoMo(m.dataset.tr); else if (e.key === 'ArrowRight' && m.dataset.sa) infoMo(m.dataset.sa); });
+
+  function theoDoiGiao(W, P){
+    const tag = W.tag; let h = '';
+    const gv = []; BP.forEach(b => (S.T[b.k] || []).forEach(t => { if (nz(t.nguon) === 'hop tuan' && (t.tg === tag || t.tg === P.tag)) gv.push({b, t}); }));
+    h += '<h4>Theo dõi việc giao tại họp (mục D tab Họp tuần) — ' + esc(P.sh) + ' và ' + esc(W.sh) + '</h4>'
+      + (gv.length ? tbl(['Giao tuần','Bộ phận','Nội dung','PIC','n:Hạn','Tình trạng tại ' + dmy(W.asof)], gv.sort((x,y) => (x.t.tg > y.t.tg ? 1 : -1)).map(({b,t}) => { const xong = doneAt(t, W.asof), qh = !xong && t.kt && t.kt < W.asof;
+          return '<tr class="' + (xong ? 'g' : qh ? 'r' : 'a') + '">' + td(esc(String(t.tg).slice(-3))) + td(esc(b.ten)) + td(esc(t.nd.slice(0,140))) + td(esc(t.pic)) + td(dmy(t.kt), 1) + td(xong ? (t.late ? 'Xong sau hạn' : 'Xong') : qh ? 'Quá hạn' : 'Đang làm') + '</tr>'; }))
+        : '<p class="bct-g">Chưa có việc giao qua mục D trong ' + esc(P.sh) + ' và ' + esc(W.sh) + '.</p>');
+    return h;
+  }
+  function klSection(W, P){
+    const tag = W.tag, R = klOf(tag), K = R ? parseKL(R.KetLuan) : null;
+    let d = S.draft[tag]; if (!d || !d._t) d = S.draft[tag] = ({chair:R ? R.ChuTri : 'Giám đốc Công nghệ', att:R ? R.ThanhPhan : 'Trưởng 4 BP Khối CN-KT · Phòng CN GSQV', kl:R ? K.lines.map(x => [x.nd, x.o, x.h].filter(Boolean).join(' · ')).join('\n') : ''});
+    let h = '';
+    if (!API_OK()) h += '<div class="bct-warn">Kết luận họp &amp; tài liệu Drive: <b>' + esc(S.api ? S.api.loi : 'đang tải…') + '</b>. Sau khi triển khai Apps Script <code>SPM_BCT_API</code> (BAO CAO TUAN\\BCT_XUAT) mục này tự hoạt động.</div>';
+    // kết luận đã lưu
+    if (R) h += '<div class="bct-klbox"><b>✅ Kết luận họp ' + esc(W.sh) + '</b> <span class="bct-g">chủ trì: ' + esc(R.ChuTri || '–') + ' · thành phần: ' + esc(R.ThanhPhan || '–') + ' · lưu ' + esc(String(R.LuuLuc).slice(0,16)) + ' bởi ' + esc(R.LuuBoi) + (+R.SoLan > 1 ? ' (lần ' + esc(R.SoLan) + ')' : '') + '</span>'
+      + (K.lines.length ? tbl(['#','Kết luận / việc','Owner','n:Hạn',''], K.lines.map((x,i) => { const hd = pd(x.h); return '<tr>' + td(i+1) + td(esc(x.nd)) + td(esc(x.o)) + td(esc(x.h), 1) + td(giaoBtn({bp:bpTuTen(x.o), nd:x.nd, ket:'Kết luận họp ' + W.sh, hd:hd || addD(W.b, 5), ut:'Ưu tiên 1'})) + '</tr>'; })) : '') + '</div>';
+    else if (API_OK()) h += '<div class="bct-g" style="margin-bottom:6px">Chưa có kết luận họp cho ' + esc(W.lb) + '.</div>';
+    // khung nhập kết luận — lưu cần PIN
+    const pinH = S.pin ? '<span class="bct-pinok">🔓 Đã xác thực: <b>' + esc(S.pin.ten) + '</b>' + (S.pin.vai ? ' (' + esc(S.pin.vai) + ')' : '') + '</span> <button type="button" class="bct-btn" onclick="BCT.thoat()">Thoát</button>'
+      : '<label class="bct-pin">🔒 Mã PIN<input id="bct-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 số" onkeydown="if(event.key===\'Enter\')BCT.xacThuc()"></label><button type="button" class="bct-btn" onclick="BCT.xacThuc()">🔐 Xác thực</button>';
+    h += '<div class="bct-klf"><b>📝 Kết luận họp ' + esc(W.sh) + '</b> ' + (R ? '<span class="bct-pill g">đã lưu – sửa và lưu lại nếu cần</span>' : '<span class="bct-pill a">chưa có kết luận</span>')
+      + '<div class="bct-g2" style="margin-top:6px"><label>Chủ trì<input data-f="chair" value="' + esc(d.chair) + '" oninput="BCT.dr(this)"></label><label>Thành phần<input data-f="att" value="' + esc(d.att) + '" oninput="BCT.dr(this)"></label></div>'
+      + '<label>Kết luận họp – mỗi kết luận 1 dòng: <b>nội dung · Owner · Hạn</b> (vd: Chốt phương án 5 mã ECN tồn lớn nhất · Trưởng BP DLCN · 18/11/2026)<textarea data-f="kl" rows="6" oninput="BCT.dr(this)">' + esc(d.kl) + '</textarea></label>'
+      + '<div class="bct-pinrow">' + pinH + '<button type="button" class="bct-btn p" onclick="BCT.luuKL()"' + (S.pin ? '' : ' disabled title="Nhập mã PIN và bấm Xác thực trước"') + '>💾 Lưu kết luận &amp; chốt báo cáo tuần ' + esc(W.sh) + '</button>'
+      + ' <span class="bct-g" id="bct-kl-msg"' + (S.klMsg && S.klMsg.tag === tag && S.klMsg.loi ? ' style="color:#B71C1C;font-weight:700"' : '') + '>' + esc(S.klMsg && S.klMsg.tag === tag ? S.klMsg.t : '') + '</span></div>'
+      + '<div class="bct-note">Chỉ người được cấp mã PIN mới lưu được (mã kiểm tra ở máy chủ, không lưu trên trình duyệt); mỗi lần lưu ghi nhật ký. Sau khi lưu, yêu cầu Claude <b>"chạy báo cáo tuần chính thức ' + esc(W.sh) + '"</b> → Word + infographic v1.0 lên Drive, dashboard tự hiện. Biên bản họp: gửi Claude ghi âm / nội dung họp → file Biên bản họp tuần riêng. Bấm ➕ Giao để chuyển kết luận thành việc ở mục D tab Họp tuần.</div></div>';
+    // tài liệu của tuần đang xem
+    if (API_OK()) {
+      const bc = filesOf(tag, 'baocao'), bb = filesOf(tag, 'bienban'), I = infoOf(tag);
+      h += '<h4>📎 Tài liệu ' + esc(W.sh) + ' trên Drive</h4><div class="bct-lks">' + lk(bc[0], '📊 Báo cáo tuần (Word)') + ' &nbsp; ' + (I ? '<a href="#" onclick="BCT.infoMo(\'' + esc(tag) + '\');return false"><b>🖼 Infographic v' + esc(I.ver) + '</b></a> ' + pillV(I.ver) : '<span class="bct-g">🖼 –</span>') + ' &nbsp; ' + lk(bb[0], '📄 Biên bản họp')
+        + (bc.length > 1 ? ' &nbsp; <span class="bct-g">bản trước: ' + bc.slice(1).map(f => '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">v' + esc(f.ver) + '</a>').join(' · ') + '</span>' : '') + '</div>';
+    }
+    // các tuần
+    if (API_OK()) {
+      const tags = [...new Set((S.api.reports || []).map(r => r.Tuan).concat((S.api.files || []).map(f => f.week)).filter(Boolean))].sort().reverse();
+      h += '<h4>📚 Báo cáo &amp; kết luận họp – các tuần <small class="bct-g">(mới nhất trước · bấm để mở / tải)</small>' + (S.api.folderUrl ? ' · <a href="' + esc(S.api.folderUrl) + '" target="_blank" rel="noopener">Mở thư mục Drive SPM_BAO_CAO_TUAN ↗</a>' : '') + '</h4>'
+        + (tags.length ? tbl(['Tuần','Kết luận họp (đã lưu)','Báo cáo tuần (Word)','Infographic','Biên bản họp','Bản trước (đối chiếu)','Cập nhật'], tags.map(t => { const k = klOf(t), kk = k ? parseKL(k.KetLuan) : null, bc = filesOf(t, 'baocao'), bb = filesOf(t, 'bienban'), I = infoOf(t), inf = filesOf(t, 'info');
+            const cu = bc.slice(1).concat(inf.filter(f => I && f.ver !== I.ver && /\.png$/i.test(f.name))), all = (S.api.files || []).filter(f => f.week === t).map(f => f.updated).concat(k ? [String(k.LuuLuc).slice(0,16)] : []).sort().reverse();
+            return '<tr' + (t === tag ? ' class="g"' : '') + '>' + td('<b>' + esc(t.replace(/^\d{4}-/, '')) + '</b>') + td(kk ? '✅ ' + esc(((kk.lines[0] || {}).nd || '').slice(0,80)) + (kk.lines.length > 1 ? ' <span class="bct-g">(+' + (kk.lines.length - 1) + ')</span>' : '') + '<div class="bct-g">' + esc(k.ChuTri || '') + '</div>' : '<span class="bct-g">–</span>')
+              + td(lk(bc[0], '📊')) + td(I ? (I.png ? '<img class="bct-igmini" src="' + esc(thumb(I.png.id, 320)) + '" alt="" loading="lazy" onclick="BCT.infoMo(\'' + esc(t) + '\')" onerror="this.style.display=\'none\'"><br>' : '') + '<a href="#" onclick="BCT.infoMo(\'' + esc(t) + '\');return false">🔍 v' + esc(I.ver) + '</a>' : '<span class="bct-g">–</span>')
+              + td(lk(bb[0], '📄')) + td(cu.length ? cu.map(f => '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + (f.loai === 'info' ? '🖼' : '📊') + ' v' + esc(f.ver) + '</a>').join(' · ') : '<span class="bct-g">–</span>') + td(esc(all[0] || '')) + '</tr>'; }))
+          : '<p class="bct-g">Chưa có tuần nào. Yêu cầu Claude "chạy báo cáo tuần ' + esc(W.sh) + '" để có bản dự thảo đầu tiên.</p>');
+    }
+    return h;
+  }
+  // ── SỐ LIỆU 8 TUẦN (dùng cho infographic + Claude dựng Word: BCT.soLieu()) ──
+  function soLieu(){
+    const W = S.wk, ws = weeksBack(W, 8), F = fresh(), lbs = ws.map(w => w.sh);
+    const E = eStats(W), N = nStats(W), G = g10(W), NM = nmLead();
+    return {tag:W.tag, lbs,
+      kpi: KPIS().map(K => { const r = kpiRow(K, W, F); return {id:K.id, ten:K.ten, v:r.v, p:r.p, r:r.r, do2:r.do2, spark:r.spark, mt:K.mtTxt, pct:K.f === fp}; }),
+      bp: BP.map(b => ({k:b.k, ten:b.ten, s:ws.map(w => { const s = tStats(b.k, w); return s ? {fin:s.fin, on:s.fin ? s.on : null, odN:s.odN, late:s.late} : null; })})),
+      ecn: ws.map(w => { const e = eStats(w); return e ? {ma:e.ma, pcs:e.pcs, dong:e.qh.length, soon:e.soonPcs, moi:e.so} : null; }),
+      mau: ws.map(w => { const n = nStats(w); return n ? {nhan:n.nhan, giao:n.giao, qh:n.qh, k2:n.k2, luy:n.luy, lt:n.lt18} : null; }),
+      bravo: ws.map(w => { const b = bStats(w); return b ? {n:b.n, ftr:b.q ? b.ftr : null, bad:b.bad} : null; }),
+      ecnTop: E ? E.top : [], ecnKh: E ? E.kh.slice(0, 6).map(([k, v]) => [k, v.pcs, v.n]) : [],
+      mauAge: N ? [['1–7 ngày', N.a1], ['8–14 ngày', N.a2], ['> 14 ngày', N.a3]] : [], mauKh: N ? N.qhKh.slice(0, 8) : [],
+      nm: Object.entries(NM).filter(([k]) => k !== 'Khác').map(([k, v]) => [k, v.n, v.c ? v.s / v.c : null]),
+      tdh: G && G.tdh ? G.tdh.ds.map(p => ({ma:p.ma, ten:p.ten, pct:p.pct, tong:p.tong, tk:p.tk, tre:p.tre, xong:p.xong, run:p.run})) : [],
+      kh: G && G.kh ? G.kh.muc.map(m => ({name:m.name, pct:m.pct, n:m.n, xong:m.xong, qh:m.qh})) : [],
+      odGrp: BP.map(b => { const s = tStats(b.k, W); return {ten:b.ten, grp:s ? s.grp.slice(0, 5) : []}; })};
+  }
+  // ── biểu đồ SVG cho infographic ──
+  const IGC = {g:'#43A047', a:'#F9A825', r:'#E53935', n:'#9E9E9E'}, BPC = ['#1B5E20', '#E2B500', '#2E86C1', '#8E24AA'];
+  function svgLines(lbs, series, o){
+    o = o || {}; const W = o.W || 520, H = o.H || 230, L = 34, R = 40, T = 36, B = 24, f = o.f || fmt;
+    const all = series.flatMap(s => s.v).filter(v => v != null); if (!all.length) return '<div class="ig-na">Chưa đủ dữ liệu</div>';
+    const lo = o.min != null ? o.min : Math.min(0, ...all), hi = (o.max != null ? o.max : Math.max(...all) * 1.12) || 1, n = lbs.length, gw = (W - L - R) / n;
+    const X = i => L + gw * i + gw / 2, Y = v => T + (H - T - B) * (1 - (v - lo) / ((hi - lo) || 1));
+    let s = '<svg class="ig-svg" viewBox="0 0 ' + W + ' ' + H + '">';
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#E6EEE9"/><text x="' + (L - 4) + '" y="' + (y + 3).toFixed(1) + '" font-size="9" text-anchor="end" fill="#78909C">' + esc(f(v)) + '</text>'; }
+    lbs.forEach((lb, i) => { s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" font-size="10.5" text-anchor="middle" fill="#37474F"' + (i === n - 1 ? ' font-weight="700"' : '') + '>' + esc(lb) + '</text>'; });
+    if (o.mt != null) { const y = Y(o.mt); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#E53935" stroke-dasharray="5 4" opacity=".7"/><text x="' + (W - R + 3) + '" y="' + (y + 3).toFixed(1) + '" font-size="9" fill="#E53935">MT ' + esc(f(o.mt)) + '</text>'; }
+    series.forEach(sr => { let d = '', on = false;
+      sr.v.forEach((v, i) => { if (v == null) { on = false; return; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1) + ' '; on = true; });
+      s += '<path d="' + d + '" fill="none" stroke="' + sr.c + '" stroke-width="2.4"' + (sr.dash ? ' stroke-dasharray="5 4"' : '') + '/>';
+      sr.v.forEach((v, i) => { if (v != null) s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.8" fill="' + sr.c + '"/>'; }); });
+    // nhãn giá trị từng điểm: cùng một tuần, các nhãn xếp theo độ cao và giãn tối thiểu 11 px để không đè nhau
+    const lab = []; series.forEach(sr => sr.v.forEach((v, i) => { if (v != null) lab.push({i, y:Y(v), c:sr.c, t:f(v)}); }));
+    for (let i = 0; i < n; i++) {
+      const g = lab.filter(x => x.i === i).sort((a, b) => b.y - a.y); let prev = null;
+      g.forEach(x => { let ly = x.y - 6; if (prev != null && ly > prev - 11) ly = prev - 11; x.ly = Math.max(9, ly); prev = x.ly; });
+    }
+    lab.forEach(x => { s += '<text x="' + X(x.i).toFixed(1) + '" y="' + x.ly.toFixed(1) + '" font-size="9.5" font-weight="700" text-anchor="middle" fill="' + x.c + '" paint-order="stroke" stroke="#fff" stroke-width="2.5">' + esc(x.t) + '</text>'; });
+    let lx = L; series.forEach(sr => { s += '<rect x="' + lx + '" y="6" width="12" height="4" fill="' + sr.c + '"/><text x="' + (lx + 16) + '" y="12" font-size="10" fill="#37474F">' + esc(sr.n) + '</text>'; lx += 26 + sr.n.length * 5.4; });
+    return s + '</svg>';
+  }
+  function svgHbar(items, o){   // items [[nhãn, giá trị, màu?, ghi chú?]]
+    o = o || {}; const W = o.W || 520, rh = o.rh || 20, LW = o.lw || 170, f = o.f || fmt, H = items.length * rh + 6;
+    if (!items.length) return '<div class="ig-na">Chưa có dữ liệu</div>';
+    const mxv = Math.max(1, ...items.map(x => x[1] || 0)), bw = W - LW - 70;
+    let s = '<svg class="ig-svg" viewBox="0 0 ' + W + ' ' + H + '">';
+    items.forEach((x, i) => { const y = 3 + i * rh, w = Math.max(1, (x[1] || 0) / mxv * bw), lb = String(x[0]);
+      s += '<text x="' + (LW - 6) + '" y="' + (y + rh / 2 + 3.5) + '" font-size="10.5" text-anchor="end" fill="#263238">' + esc(lb.length > 30 ? lb.slice(0, 29) + '…' : lb) + '</text>'
+        + '<rect x="' + LW + '" y="' + (y + 3) + '" width="' + w.toFixed(1) + '" height="' + (rh - 7) + '" rx="3" fill="' + (x[2] || '#2E7D32') + '"/>'
+        + '<text x="' + (LW + w + 5).toFixed(1) + '" y="' + (y + rh / 2 + 3.5) + '" font-size="10.5" font-weight="700" fill="#263238">' + esc(f(x[1])) + (x[3] ? ' <tspan font-weight="400" fill="#78909C">' + esc(x[3]) + '</tspan>' : '') + '</text>'; });
+    return s + '</svg>';
+  }
+  function svgSpark(v, c){
+    const ok = v.filter(x => x != null); if (ok.length < 2) return '';
+    const W = 96, H = 30, lo = Math.min(...ok), hi = Math.max(...ok), rg = hi - lo || 1, X = i => 3 + i * (W - 6) / (v.length - 1), Y = x => H - 4 - (x - lo) / rg * (H - 9);
+    let d = '', on = false; v.forEach((x, i) => { if (x == null) { on = false; return; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1) + ' '; on = true; });
+    const li = v.length - 1; return '<svg class="ig-sp" viewBox="0 0 ' + W + ' ' + H + '"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2"/>' + (v[li] != null ? '<circle cx="' + X(li) + '" cy="' + Y(v[li]) + '" r="3" fill="' + c + '"/>' : '') + '</svg>';
+  }
+  // ── INFOGRAPHIC 1 TRANG – khổ ngang 1600 px (chụp ×1,2 = 1920 px), bố cục theo mẫu infographic GS6 ──
+  function infoSection(W, ctx){
+    const R = klOf(W.tag), K = R ? parseKL(R.KetLuan) : null, ver = S.ver || (K ? '1.0' : '0.1'), du = duThao(ver), L = soLieu();
+    const logo = (document.querySelector('img[alt="GoldSun Logo"]') || {}).src || '';
+    const G = g10(W), T = G && G.tdh, dem = ctx.dem;
+    // thẻ KPI + savecost
+    const the = L.kpi.map(k => { const x = ctx.rows.filter(r => r.K.id === k.id)[0];
+      return '<div class="ig-c ' + k.r + '"><i>' + esc(k.ten.replace(/ \(.*\)$/, '')) + '</i><div class="ig-cv"><b>' + strip(x.K.f(k.v)) + '</b>' + svgSpark(k.spark, IGC[k.r]) + '</div><small>TT ' + strip(x.K.f(k.p)) + ' · MT ' + esc(k.mt) + (k.do2 ? ' · <em>Đỏ 2 tuần</em>' : '') + '</small></div>'; }).join('')
+      + (T ? '<div class="ig-c ' + (T.tre.length ? 'a' : 'g') + '"><i>Savecost TĐH GSQV (dự kiến)</i><div class="ig-cv"><b>' + tr(T.tkRun) + '</b><span class="ig-u">/tháng</span></div><small>' + fmt(T.tre.length) + '/' + fmt(T.n) + ' dự án trễ · chưa TC–KT xác nhận</small></div>' : '');
+    // panel biểu đồ hàng 2
+    const p1 = svgLines(L.lbs, L.bp.map((b, i) => ({n:['Dữ liệu CN', 'Thiết kế – CB', 'CN triển khai', 'Phát triển CN'][i] || b.ten, c:BPC[i], v:b.s.map(s => s && s.odN)})), {f:fmt});
+    const p2 = chart(L.lbs, [{n:'Mã ECN quá hạn', c:'#9CCFB1', v:L.ecn.map(e => e && e.ma)}], {n:'Tồn quá hạn (nghìn pcs)', c:'#C62828', v:L.ecn.map(e => e && Math.round(e.pcs / 1000)), f:fmt});
+    const p3 = chart(L.lbs, [{n:'YC nhận', c:'#9CCFB1', v:L.mau.map(s => s && s.nhan)}, {n:'Bàn giao', c:'#2E7D32', v:L.mau.map(s => s && s.giao)}], {n:'Mẫu quá hạn', c:'#C62828', v:L.mau.map(s => s && s.qh), f:fmt});
+    const p4 = svgLines(L.lbs, [{n:'Bravo đúng lần đầu', c:'#1B5E20', v:L.bravo.map(b => b && b.ftr)}, {n:'Mẫu đúng hạn', c:'#2E86C1', v:L.mau.map(s => s && s.k2)}, {n:'Pass lần đầu (lũy kế)', c:'#E2B500', v:L.mau.map(s => s && s.luy)}], {f:v => f1(v) + '%', min:0, max:100, mt:MT.ftr, H:210});
+    const tdhBar = T ? svgHbar(T.ds.filter(p => p.tk).sort((a, b) => b.tk - a.tk).slice(0, 6).map(p => [p.ma + ' ' + String(p.ten || '').slice(0, 22), p.tk, p.tre ? '#E53935' : p.run ? '#2E7D32' : '#9CCFB1', p.tre ? 'trễ' : p.run ? 'vận hành' : '']), {f:tr, lw:200, W:520}) : '<div class="ig-na">Chưa có dữ liệu dự án</div>';
+    const bpR = ctx.nd.out.filter(o => o.s).map(o => '<tr><td>' + esc(o.b.ten) + '</td><td><span class="ig-dot ' + o.r + '"></span></td><td class="n">' + fmt(o.s.odN) + (o.p ? ' <small>(' + (o.s.odN - o.p.odN >= 0 ? '+' : '') + fmt(o.s.odN - o.p.odN) + ')</small>' : '') + '</td><td class="n">' + fp(o.s.on) + '</td><td class="n">' + fmt(o.s.fin) + '</td></tr>').join('');
+    const hot = ctx.diem.slice(0, 3).map(d => d.t).concat(ctx.nd.out.filter(o => o.r === 'r').map(o => '<b>BP ' + esc(o.b.ten) + ':</b> ' + fmt(o.s.odN) + ' việc quá hạn đang mở' + (o.p ? ' (tuần trước ' + fmt(o.p.odN) + ')' : ''))).slice(0, 5);
+    const klH = K ? '<ol>' + K.lines.slice(0, 6).map(x => '<li><b>' + esc(x.nd) + '</b>' + (x.o ? ' — ' + esc(x.o) : '') + (x.h ? ' · ' + esc(x.h) : '') + '</li>').join('') + '</ol>' + (K.lines.length > 6 ? '<p class="ig-m">… và ' + (K.lines.length - 6) + ' kết luận khác (xem báo cáo Word)</p>' : '')
+      : (ctx.qd.length ? '<ol>' + ctx.qd.slice(0, 4).map(q => '<li>' + q + '</li>').join('') + '</ol>' : '<p>Không có quyết định cần leo thang.</p>');
+    const msg = strip(ctx.tm || '');
+    const h = '<div class="bct-igw" onclick="BCT.igMo()" title="Bấm để xem lớn (vừa màn hình)"><div class="bct-ig2" id="bct-ig">'
+      + '<div class="ig-hd">' + (logo ? '<img src="' + logo + '" alt="">' : '') + '<div class="ig-tt"><b>BÁO CÁO TUẦN ' + W.w + ' · KHỐI CÔNG NGHỆ – KỸ THUẬT · ' + (du ? 'DỰ THẢO TRƯỚC HỌP' : 'BẢN CHÍNH THỨC') + '</b>'
+      + '<span>Tuần ' + dm(W.a) + ' – ' + dmy(W.b) + ' (số liệu đến ' + dmy(W.asof) + ') · Lập ' + dmy(new Date()) + ' · Chủ trì: ' + esc(R && R.ChuTri || 'Giám đốc Công nghệ') + ' · Người nhận: Ban điều hành · Trưởng 4 BP</span></div>'
+      + '<div class="ig-dt"><div class="ig-den ' + ctx.chung + '">ĐÈN TỔNG: ' + {g:'XANH', a:'VÀNG', r:'ĐỎ', n:'CHƯA ĐỦ SỐ'}[ctx.chung] + '</div><small>' + ctx.rows.length + ' KPI: ' + dem.r + ' Đỏ · ' + dem.a + ' Vàng · ' + dem.g + ' Xanh · ' + dem.n + ' Xám</small></div></div>'
+      + '<div class="ig-msg"><b>Thông điệp tuần:</b> ' + esc(msg) + '<br><b class="ig-gold">' + (K ? 'Kết luận họp:' : 'Đề xuất kết luận (chờ họp):') + '</b> '
+      + (K ? K.lines.slice(0, 4).map(x => esc(x.nd)).join(' · ') : ctx.uu.slice(0, 4).map(a => strip(a.t)).join(' · ')) + '</div>'
+      + '<div class="ig-cards">' + the + '</div>'
+      + '<div class="ig-row3">'
+      + '<div class="ig-p"><h5>Việc quá hạn đang mở theo bộ phận – 8 tuần</h5>' + p1 + '</div>'
+      + '<div class="ig-p"><h5>ECN quá hạn còn tồn – 8 tuần</h5>' + p2 + '</div>'
+      + '<div class="ig-p"><h5>Mẫu / NPI: nhận – giao – quá hạn – 8 tuần</h5>' + p3 + '</div></div>'
+      + '<div class="ig-row3">'
+      + '<div class="ig-p"><h5>Tỷ lệ chất lượng – 8 tuần (%)</h5>' + p4 + '</div>'
+      + '<div class="ig-p"><h5>Savecost dự án tự động hóa GSQV (tr/tháng, dự kiến)</h5>' + tdhBar + '</div>'
+      + '<div class="ig-p"><h5>Theo bộ phận – tuần ' + esc(W.sh) + '</h5><table><thead><tr><th>Bộ phận</th><th>Đèn</th><th class="n">Quá hạn mở (±TT)</th><th class="n">Đúng hạn</th><th class="n">Xong</th></tr></thead><tbody>' + bpR + '</tbody></table></div></div>'
+      + '<div class="ig-row3">'
+      + '<div class="ig-p"><h5>Điểm nóng tuần – top ' + hot.length + '</h5><ol class="ig-hot">' + hot.map(t => '<li>' + t + '</li>').join('') + '</ol></div>'
+      + '<div class="ig-p"><h5>' + (K ? 'Kết luận họp tuần ' + esc(W.sh) : 'Quyết định cần chốt tại họp') + '</h5>' + klH + '</div>'
+      + '<div class="ig-p"><h5>Ưu tiên tuần tới</h5>' + (ctx.uu.length ? '<ol>' + ctx.uu.slice(0, 5).map(a => '<li><b class="bct-lv ' + a.lv + '">' + a.lv + '</b> ' + a.t + ' — <i>' + esc(a.o) + '</i> · ' + esc(a.h) + '</li>').join('') + '</ol>' : '<p>Không có.</p>') + '</div></div>'
+      + '<div class="ig-ft"><b>C3 – Confidential</b><span>Nguồn: dashboard GoldSun SPM › 📑 Báo cáo tuần (4 sheet công việc, Bravo, ECN V2, DATA_NPI, KBA, V4, Nội bộ GSQV) · mục tiêu * là giả định · ' + (du ? 'kết luận: chờ họp' : 'kết luận họp lưu ' + esc(String(R.LuuLuc).slice(0, 16))) + '</span><span>' + esc(tenFile('InfographicBaoCaoTuan', W, ver, 'png').replace(/^GSP_OPS_|\.png$/g, '')) + '</span></div>'
+      + '</div></div>';
+    return h + '<div class="bct-note">Bản dựng trực tiếp từ dữ liệu — <b>bấm vào ảnh để xem lớn vừa màn hình</b> — Claude chụp khối này thành file PNG + PDF chính thức (' + esc(tenFile('InfographicBaoCaoTuan', W, ver, 'png')) + ') đưa lên Drive; bản đã phát hành xem ở khung 🖼 dưới Trang 1. <button type="button" class="bct-btn" onclick="BCT.png(this)">⬇ Tải PNG nhanh</button></div>';
+  }
+
+  // ── MỤC D. GIAO VIỆC — chuyển từ tab Họp tuần sang Báo cáo tuần (anh yêu cầu 15/11/2026: sau này bỏ tab Họp tuần) ──
+  // Giữ nguyên khung + hàm ghi của Khối C (HT_assignTask → Apps Script Khối C, sheet công việc bộ phận); chỉ chuyển nơi hiển thị.
+  let PD = null;
+  function panelD(){
+    if (PD) return PD;
+    const el = $('ht-d-bp'); if (!el) return null;
+    PD = el.closest('.panel'); if (!PD) return null;
+    const note = document.createElement('div'); note.className = 'panel';
+    note.innerHTML = '<div class="ph"><div class="pt"><span class="pt-icon">➕</span>D. Giao việc mới</div></div><div style="font-size:12px;padding:4px 0">Mục D đã chuyển sang tab <b>📑 Báo cáo tuần</b> (mục "Giao việc tuần", ngay trước Kết luận họp). <a href="#" onclick="BCT.moD();return false">Mở mục Giao việc ›</a></div>';
+    PD.parentNode.insertBefore(note, PD); PD.parentNode.removeChild(PD); PD.classList.add('bct-dpanel');
+    return PD;
+  }
+  function initD(){
+    try {
+      const ve = () => { if (typeof htRenderPicOptions === 'function') htRenderPicOptions(); };   // danh sách PIC có thể đã nạp sẵn ở tab Họp tuần → chỉ cần vẽ lại
+      if (typeof HT_STATE !== 'undefined' && (HT_STATE.picList || []).length) ve();
+      else if (typeof htFetchPicList === 'function' && typeof HT_STATE !== 'undefined') htFetchPicList().then(l => { HT_STATE.picList = l; ve(); });
+      if (typeof htUpdateNhomOptions === 'function') htUpdateNhomOptions();
+    } catch(e) { console.warn('[BCT] mục D', e.message); }
+  }
+  function moD(){ const btn = document.querySelector('#navL2 .l2-btn[data-sub="tab-bct"]'); if (btn) BCT.tab(btn); else show('tab-bct'); setTimeout(() => go('bct-giaod'), 400); }
+
+  // infographic: hiển thị thu nhỏ (khối gốc 1600 px giữ nguyên để Claude chụp file), bấm mở lớp phủ vừa màn hình
+  function fitIG(){
+    const w = document.querySelector('#tab-bct .bct-igw'), g = $('bct-ig'); if (!w || !g) return;
+    const cs = getComputedStyle(w.parentNode), avail = (w.parentNode.clientWidth || 600) - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 2, tw = Math.min(avail, 620), k = tw / 1600;
+    g.style.transform = 'scale(' + k + ')'; w.style.width = tw + 'px'; w.style.height = Math.ceil(g.offsetHeight * k) + 'px';
+  }
+  function igMo(){
+    const g = $('bct-ig'); if (!g) return; igDong();
+    const m = document.createElement('div'); m.id = 'bct-igm'; m.className = 'bct-igm';
+    m.innerHTML = '<div class="bar"><b>🖼 Infographic ' + esc(S.wk ? S.wk.sh : '') + ' – bản dựng từ dữ liệu</b><button type="button" class="bct-btn" onclick="BCT.png(this)">⬇ Tải PNG</button><button type="button" class="bct-btn p" onclick="BCT.igDong()">✕ Đóng (Esc)</button></div><div class="stage"></div>';
+    const c = g.cloneNode(true); c.id = 'bct-ig-xem'; c.style.transform = ''; m.querySelector('.stage').appendChild(c);
+    m.addEventListener('click', e => { if (e.target === m || e.target.classList.contains('stage')) igDong(); });
+    ($('tab-bct') || document.body).appendChild(m); igVua();
+  }
+  function igVua(){
+    const m = $('bct-igm'), c = $('bct-ig-xem'); if (!m || !c) return;
+    c.style.transform = ''; const h = c.offsetHeight, k = Math.min((window.innerWidth - 40) / 1600, (window.innerHeight - 70) / h, 1.2);
+    c.style.transform = 'scale(' + k + ')'; const st = m.querySelector('.stage'); st.style.width = Math.floor(1600 * k) + 'px'; st.style.height = Math.floor(h * k) + 'px';
+  }
+  function igDong(){ const m = $('bct-igm'); if (m) m.remove(); }
+  window.addEventListener('resize', () => { fitIG(); igVua(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('bct-igm')) igDong(); });
+
+  // ── dựng báo cáo ──
+  function render(){
+    const root = $('bct-root'); if (!root) return;
+    const W = S.wk || (S.wk = defaultWeek()), P = prevW(W), F = fresh();
+    const han = dmy(addD(W.b, 5)), hanGap = dmy(addD(W.b, 2));     // hạn mặc định: thứ 6 tuần kế · gấp: thứ 3
+    const rows = KPIS().map(K => kpiRow(K, W, F));
+    const dem = {g:0, a:0, r:0, n:0}; rows.forEach(x => dem[x.r]++);
+    const chung = dem.r >= 3 ? 'r' : dem.r >= 1 ? 'a' : dem.g ? 'g' : 'n';
+    const do2 = rows.filter(x => x.do2);
+    const E = eStats(W), EP = eStats(P), N = nStats(W), NP = nStats(P), Bv = bStats(W), BvP = bStats(P), K = kStats(W);
+    const TS = {}, TP = {}; BP.forEach(b => { TS[b.k] = tStats(b.k, W); TP[b.k] = tStats(b.k, P); });
+    const act = [];   // ưu tiên tuần tới (dùng cho quyết định + 9.11)
+    S.giaoL = [];     // danh sách việc có nút ➕ Giao (điền sẵn mục D tab Họp tuần)
+    let h = '';
+
+    // ── đầu trang + điều khiển ──
+    const opts = weeksBack(week(new Date()), 12).reverse().map(w => '<option value="' + w.a.getTime() + '"' + (w.a.getTime() === W.a.getTime() ? ' selected' : '') + '>' + esc(w.lb) + (w.cur ? ' – đang diễn ra' : '') + '</option>').join('');
+    h += '<div class="bct-head"><div><h2>📑 Báo cáo tuần Khối CN-KT <span class="bct-lbl">C3 – Nội bộ</span></h2>'
+      + '<div class="bct-subh">Tuần ISO thứ 2 → chủ nhật · chốt số CN 24:00 · phát hành 07:30 thứ 2 · số lấy tự động từ dữ liệu SPM (không nhập tay). Mục tiêu có dấu * là <b>giả định</b> chờ chốt chính thức.</div></div>'
+      + '<div class="bct-ctl"><label>Tuần báo cáo <select onchange="BCT.chonTuan(this.value)">' + opts + '</select></label>'
+      + '<button type="button" class="bct-btn" onclick="BCT.go(\'bct-ndbp\')">🧭 Nhận định BP</button><button type="button" class="bct-btn" onclick="BCT.go(\'bct-giaod\')">➕ Giao việc</button><button type="button" class="bct-btn" onclick="BCT.go(\'bct-kl\')">📝 Kết luận họp</button><button type="button" class="bct-btn" onclick="BCT.go(\'bct-info\')">🖼 Infographic</button><button type="button" class="bct-btn" onclick="BCT.go(\'bct-kl\')">📚 Tài liệu các tuần</button>'
+      + '<button type="button" class="bct-btn" onclick="BCT.reload()">↻ Tải lại</button><button type="button" class="bct-btn p" onclick="BCT.inPDF()">🖨 In / Lưu PDF</button></div></div>';
+    h += '<div class="bct-src">' + srcLine(F) + '</div>' + buoc(W);
+    if (W.cur) h += '<div class="bct-warn">Tuần đang diễn ra (đến ' + dmy(W.asof) + ') — số chưa đủ tuần; sáng thứ 2 mở lại để chốt.</div>';
+
+    // ── TRANG 1 ──
+    const tm = [];
+    if (N) tm.push('Mẫu: nhận ' + fmt(N.nhan) + ' YC, bàn giao ' + fmt(N.giao) + ', <b>' + fmt(N.qh) + '</b> mẫu quá hạn.');
+    if (E) tm.push('ECN: <b>' + fmt(E.ma) + '</b> mã quá hạn còn tồn ' + fmt(E.pcs) + ' pcs.');
+    if (Bv && Bv.q) tm.push('Bravo: ' + fmt(Bv.n) + ' mã mới, đúng lần đầu ' + fp(Bv.ftr) + '.');
+    const bpDo = BP.map(b => ({b, s:TS[b.k]})).filter(x => x.s);
+    h += '<section class="bct-card bct-t1"><h3>Trang 1 – Điều hành · ' + esc(W.lb) + '</h3>'
+      + '<div class="bct-t1g"><div class="bct-chung ' + chung + '"><b>' + {g:'🟢 XANH', a:'🟡 VÀNG', r:'🔴 ĐỎ', n:'⚪ CHƯA ĐỦ SỐ'}[chung] + '</b>'
+      + '<span>' + dem.r + ' Đỏ · ' + dem.a + ' Vàng · ' + dem.g + ' Xanh · ' + dem.n + ' Xám</span><small>≥ 3 chỉ số Đỏ = Đỏ · 1–2 Đỏ = Vàng</small>'
+      + (do2.length ? '<em>🔁 Đỏ 2 tuần liền: ' + do2.map(x => esc(x.K.ten)).join('; ') + ' → leo thang Giám đốc Công nghệ</em>' : '') + '</div>'
+      + '<div class="bct-msg"><b>Thông điệp tuần:</b> ' + (tm.join(' ') || 'Đang nạp dữ liệu…') + '</div></div>';
+    h += '<div class="bct-tiles">' + rows.map(x => '<div class="bct-tile ' + x.r + '"><div class="t">' + esc(x.K.ten) + '</div><div class="v">' + x.K.f(x.v) + '</div>'
+      + (x.sub ? '<div class="s">' + esc(x.sub) + '</div>' : '')
+      + '<div class="d">Tuần trước ' + x.K.f(x.p) + ' ' + cmp(x.v, x.p, x.K.f, x.K.kieu === 'giam' ? false : x.K.up) + '</div>'
+      + spark(x.spark, x.lbs, {g:'#2E7D32', a:'#B7950B', r:'#C62828', n:'#90A4AE'}[x.r])
+      + '<div class="m">Mục tiêu ' + esc(x.K.mtTxt) + ' · ' + pill(x.r) + (x.do2 ? ' <b class="bct-do2">Đỏ 2 tuần</b>' : '') + (x.stale ? '<br><span class="bct-dt">nguồn cũ: ' + (x.fr ? dmy(x.fr) : 'chưa có') + '</span>' : '') + '</div></div>').join('')
+      + (() => { const G = g10(W), T = G && G.tdh; return T ? '<div class="bct-tile ' + (T.tre.length ? 'a' : 'g') + '"><div class="t">Savecost dự án tự động hóa GSQV (dự kiến)</div><div class="v">' + tr(T.tkRun) + '<small style="font-size:12px">/tháng</small></div>'
+          + '<div class="s">đang vận hành · khi đủ ' + fmt(T.n) + ' dự án: ' + tr(T.tk) + '/tháng</div><div class="d">' + fmt(T.tre.length) + ' dự án trễ hạn · đầu tư ' + ty(T.dauTu) + '</div><div class="m">Theo dõi, chưa tính vào đèn chung · chưa được TC–KT xác nhận</div></div>' : ''; })()
+      + '<div class="bct-tile n"><div class="t">Sai hỏng · OEE</div><div class="v" style="font-size:15px">Chưa cập nhật dữ liệu</div><div class="m">' + pill('n') + '</div></div></div>';
+
+    // 3 điểm đỏ
+    const diem = [];
+    if (E && E.ma) diem.push({w:3, t:'<b>ECN:</b> ' + fmt(E.ma) + ' mã quá hạn còn ' + fmt(E.pcs) + ' pcs' + (EP ? ' (' + (E.ma >= EP.ma ? 'tăng ' : 'giảm ') + fmt(Math.abs(E.ma - EP.ma)) + ' mã so tuần trước)' : '') + '; ' + fmt(E.noPa) + '/' + fmt(E.qh.length) + ' dòng chưa có phương án, ' + fmt(E.noTn) + ' dòng chưa có người chịu trách nhiệm.' + (E.soon.length ? ' Thêm ' + fmt(E.soon.length) + ' dòng hết hạn trong 7 ngày tới với ' + fmt(E.soonPcs) + ' pcs.' : '')});
+    if (N && N.qh) diem.push({w:2, t:'<b>Mẫu quá hạn:</b> ' + fmt(N.qh) + (NP ? ' (tuần trước ' + fmt(NP.qh) + ')' : '') + '; ' + fmt(N.a3) + ' mẫu quá hạn trên 14 ngày. Pass lần đầu lũy kế ' + fp(N.luy) + ', đúng hạn tuần ' + fp(N.k2) + '.'});
+    bpDo.filter(x => x.s.odN > 0 || (x.s.fin && x.s.on < MT.ontime)).sort((a,b) => b.s.odN - a.s.odN).slice(0,1).forEach(x => diem.push({w:1, t:'<b>BP ' + esc(x.b.ten) + ':</b> ' + fmt(x.s.odN) + ' việc quá hạn chưa xong; đúng hạn tuần ' + fp(x.s.on) + ' (lũy kế ' + fp(x.s.onAll) + ')' + (x.s.grp[0] ? '; nhóm trễ nhiều nhất "' + esc(x.s.grp[0][0]) + '" ' + fmt(x.s.grp[0][1]) + ' việc.' : '.')}));
+    if (Bv && Bv.q && Bv.ftr < MT.ftr) diem.push({w:1, t:'<b>Bravo:</b> đúng lần đầu ' + fp(Bv.ftr) + ' dưới mục tiêu ' + MT.ftr + '%; ' + fmt(Bv.bad) + ' mã sửa > 1 lần.'});
+    // quyết định cần chốt
+    const qd = [];
+    if (E && E.top.length) qd.push('Chỉ định đầu mối xử lý tồn ECN quá hạn (tách khỏi người khai báo) và phương án cho ' + E.top.length + ' mã lớn nhất: ' + E.top.map(([m,v]) => esc(m) + ' ' + fmt(v)).join(', ') + ' pcs.');
+    if (E && E.soon.length) qd.push('Kế hoạch tiêu tồn cho ' + fmt(E.soon.length) + ' dòng ECN hết hạn trong 7 ngày (' + fmt(E.soonPcs) + ' pcs) trước khi thành quá hạn.');
+    if (N && N.a3) qd.push('Kế hoạch phục hồi ' + fmt(N.qh) + ' mẫu quá hạn, ưu tiên ' + fmt(N.a3) + ' mẫu quá trên 14 ngày.');
+    do2.forEach(x => qd.push('Leo thang: <b>' + esc(x.K.ten) + '</b> Đỏ 2 tuần liền (' + x.K.f(x.v) + ', mục tiêu ' + esc(x.K.mtTxt) + ') — chốt nguyên nhân và chủ trì xử lý.'));
+    h += '<div class="bct-g2"><div><h4>3 điểm đỏ tuần</h4>' + (diem.length ? '<ol>' + diem.slice(0,3).map(d => '<li>' + d.t + '</li>').join('') + '</ol>' : '<p>Không có điểm đỏ.</p>') + '</div>'
+      + '<div><h4>Quyết định cần Giám đốc Công nghệ chốt</h4>' + (qd.length ? '<ol>' + qd.slice(0,4).map(q => '<li>' + q + '</li>').join('') + '</ol>' : '<p>Không có quyết định cần leo thang.</p>') + '</div></div>';
+    // bảng điểm
+    h += '<h4>Bảng chỉ số tuần</h4>' + tbl(['Chỉ số','n:' + W.sh,'n:' + P.sh,'So tuần trước','n:TB 4 tuần','Mục tiêu','Đèn'], rows.map(x => { const t4 = x.spark.slice(3,7).filter(v => v != null);
+      return '<tr class="' + x.r + '">' + td('<b>' + esc(x.K.ten) + '</b>') + td(x.K.f(x.v), 1) + td(x.K.f(x.p), 1) + td(cmp(x.v, x.p, x.K.f, x.K.kieu === 'giam' ? false : x.K.up)) + td(t4.length ? x.K.f(t4.reduce((a,b)=>a+b,0)/t4.length) : '–', 1) + td(esc(x.K.mtTxt)) + td(pill(x.r) + (x.do2 ? ' <b class="bct-do2">Đỏ 2 tuần</b>' : '')) + '</tr>'; }))
+      + '<div class="bct-note">Đèn: Xanh đạt · Vàng chưa đạt nhưng cải thiện so tuần trước · Đỏ chưa đạt và xấu đi · Đỏ 2 tuần → leo thang · Xám chưa có dữ liệu hoặc nguồn cũ hơn ' + STALE + ' ngày so với mốc chốt. ECN "giảm hằng tuần": giảm = Xanh, giữ nguyên = Vàng, tăng = Đỏ. Việc hoàn thành: theo dõi, giảm > 30% = Vàng. Tồn ECN các tuần trước tính theo tồn kho xác nhận hiện tại (sheet chỉ lưu tồn mới nhất).</div></section>' + infoThe(W);
+
+    // ── GÓC 1 – theo bộ phận ──
+    const g1 = BP.map(b => { const s = TS[b.k], p = TP[b.k]; if (!s) return '<tr class="n">' + td('<b>' + esc(b.ten) + '</b>') + '<td colspan="8">' + XAM(S.err[b.k]) + '</td></tr>';
+      const r = !s.fin && !s.odN ? 'n' : (s.fin ? (s.on >= MT.ontime ? (s.odN ? 'a' : 'g') : (p && p.fin && s.on > p.on ? 'a' : 'r')) : (s.odN ? 'a' : 'g'));
+      return '<tr class="' + r + '">' + td('<b>' + esc(b.ten) + '</b>') + td(fmt(s.total), 1) + td(fp(s.htPct), 1) + td(fp(s.onAll), 1) + td(fmt(s.fin), 1) + td(fp(s.on), 1) + td(fmt(s.odN), 1)
+        + td(s.grp.slice(0,2).map(([g,n]) => esc(g) + ' (' + fmt(n) + ')').join('; ') || '–') + td(pill(r)) + '</tr>'; });
+    const worst = bpDo.filter(x => x.s.odN).sort((a,b) => b.s.odN - a.s.odN);
+    worst.slice(0,2).forEach(x => act.push({lv:'P1', t:'BP ' + esc(x.b.ten) + ': chốt mốc mới cho ' + fmt(x.s.odN) + ' việc quá hạn' + (x.s.grp[0] ? ', ưu tiên nhóm "' + esc(x.s.grp[0][0]) + '"' : ''), o:x.b.ng, h:han}));
+    h += sec('bct-g1', 'Góc 1 – Theo bộ phận', 'Bộ phận nào đang chậm, vì sao?',
+      tbl(['Bộ phận','n:Tổng việc','n:% hoàn thành','n:% đúng hạn (lũy kế)','n:Xong trong tuần','n:Đúng hạn tuần','n:Quá hạn đang mở','Nhóm việc trễ nhiều','Đèn'], g1)
+      + nd(worst.length ? 'Quá hạn đang mở tập trung ở ' + worst.slice(0,2).map(x => 'BP ' + esc(x.b.ten) + ' (' + fmt(x.s.odN) + ')').join(', ') + '. Đèn bộ phận theo đúng hạn tuần so mục tiêu ' + MT.ontime + '%*.' : 'Không bộ phận nào có việc quá hạn đang mở.', act.slice(-2))
+      + '<div class="bct-note">Tổng việc / % lũy kế tính trên toàn bộ dòng của sheet bộ phận đến cuối tuần báo cáo. BP Thiết kế – Chế bản theo quy tắc tab riêng (dòng có STT là số). Miễn trừ trễ hạn theo tab MIEN_TRU.</div>');
+
+    // ── GÓC 2 – kỷ luật thực thi ──
+    const g2 = BP.map(b => { const s = TS[b.k], p = TP[b.k]; if (!s) return '';
+      return '<tr>' + td('<b>' + esc(b.ten) + '</b>') + td(fmt(s.fin), 1) + td(cmp(s.fin, p && p.fin, fmt, true)) + td(fp(s.on), 1) + td(fmt(s.late), 1) + td(fmt(s.mt), 1) + td(fmt(s.odN), 1) + td(fmt(s.giao) + (s.giao ? ' (xong ' + fmt(s.giaoXong) + ', quá hạn ' + fmt(s.giaoQh) + ')' : ''), 1) + '</tr>'; });
+    const old = []; bpDo.forEach(x => x.s.od.forEach(t => old.push({b:x.b, t}))); old.sort((a,b) => a.t.kt - b.t.kt);
+    const giaoTong = bpDo.reduce((s,x) => s + x.s.giao, 0);
+    h += sec('bct-g2', 'Góc 2 – Kỷ luật thực thi', 'Việc giao có xong đúng hạn không?',
+      tbl(['Bộ phận','n:Xong trong tuần','So tuần trước','n:Đúng hạn','n:Sau hạn','n:Miễn trừ','n:Quá hạn đang mở','n:Giao tại họp tuần ' + W.sh], g2)
+      + (old.length ? '<h4>Việc quá hạn lâu nhất đang mở</h4>' + tbl(['Bộ phận','Nhóm','Nội dung','n:Hạn','n:Quá (ngày)'], old.slice(0,6).map(o => '<tr>' + td(esc(o.b.ten)) + td(esc(o.t.nhom)) + td(esc(o.t.nd.slice(0,120))) + td(dmy(o.t.kt), 1) + td(fmt((W.asof - o.t.kt)/86400000), 1) + '</tr>')) : '')
+      + nd((giaoTong ? 'Tuần ' + W.sh + ' có ' + fmt(giaoTong) + ' việc giao tại họp tuần (nguồn "Họp tuần" trên 4 sheet công việc).' : 'Chưa có việc nào giao qua mục D tab Họp tuần trong ' + W.sh + ' → tuần sau không đo được việc đã giao.')
+        + (old.length ? ' Việc mở lâu nhất quá hạn ' + fmt((W.asof - old[0].t.kt)/86400000) + ' ngày.' : ''), giaoTong ? [] : [{t:'Giao việc tại họp khối qua mục D tab Họp tuần', o:'Giám đốc Công nghệ chủ trì', h:dmy(addD(W.b, 1))}]));
+
+    // ── GÓC 3 – Bravo ──
+    if (Bv) {
+      const ws = weeksBack(W, 8), bw = ws.map(bStats);
+      const hd3 = []; if (Bv.q && Bv.ftr < MT.ftr) { hd3.push({t:'Rà ' + fmt(Bv.bad) + ' mã sửa > 1 lần theo kho/công đoạn bên dưới, hướng dẫn lại theo lỗi lặp', o:'Trưởng BP DLCN', h:han}); act.push({lv:'P1', t:'Bravo đúng lần đầu ' + fp(Bv.ftr) + ' < ' + MT.ftr + '%: rà mã sửa > 1 lần', o:'Trưởng BP DLCN', h:han}); }
+      const dat = bw.slice(-3).every(s => s && s.q && s.ftr >= MT.ftr);
+      h += sec('bct-g3', 'Góc 3 – Dữ liệu kỹ thuật trên Bravo', 'Dữ liệu kỹ thuật vào Bravo có đúng ngay không?',
+        '<div class="bct-g2"><div>' + chart(ws.map(w => w.sh), [{n:'Mã mới', c:'#7FB79A', v:bw.map(s => s ? s.n : null)}], {n:'Đúng lần đầu %', c:'#1B5E20', v:bw.map(s => s && s.q ? s.ftr : null), max:100, mt:MT.ftr, f:f1}) + '</div><div>'
+        + '<div class="bct-kv"><span>Mã mới</span><b>' + fmt(Bv.n) + '</b> ' + cmp(Bv.n, BvP && BvP.n, fmt, null) + '</div><div class="bct-kv"><span>Đúng lần đầu</span><b>' + fp(Bv.ftr) + '</b> ' + cmp(Bv.ftr, BvP && BvP.ftr, fp, true) + '</div>'
+        + '<div class="bct-kv"><span>Mã sửa > 1 lần</span><b>' + fmt(Bv.bad) + '</b> / ' + fmt(Bv.q) + ' mã tính KPI</div>'
+        + (Bv.kho.length ? '<div class="bct-small"><b>Theo kho:</b> ' + Bv.kho.slice(0,5).map(x => esc(x.k) + ' ' + x.v + ' (' + fp(x.p) + ')').join(' · ') + '</div>' : '')
+        + (Bv.cd.length ? '<div class="bct-small"><b>Theo công đoạn:</b> ' + Bv.cd.slice(0,5).map(x => esc(x.k) + ' ' + x.v + ' (' + fp(x.p) + ')').join(' · ') + '</div>' : '') + '</div></div>'
+        + nd(Bv.q ? (Bv.ftr >= MT.ftr ? 'Đạt mục tiêu ' + MT.ftr + '%*' + (dat ? ' 3 tuần liên tiếp — ổn định.' : '; cần giữ 3 tuần liên tiếp mới tính là ổn định.') : 'Dưới mục tiêu ' + MT.ftr + '%*.') + ' KPI chỉ tính mã tạo từ 04/07/2026, sửa ≤ 1 lần.' : 'Tuần chưa có mã mới.', hd3));
+    } else h += sec('bct-g3', 'Góc 3 – Dữ liệu kỹ thuật trên Bravo', '', XAM(S.err.bt));
+
+    // ── GÓC 4 – ECN ──
+    if (E) {
+      const hd4 = [];
+      if (E.qh.length) { hd4.push({t:'Giao đầu mối + chốt phương án cho ' + E.top.length + ' mã tồn lớn nhất', o:'Giám đốc Công nghệ + Trưởng BP DLCN', h:hanGap}); act.unshift({lv:'P0', t:'ECN quá hạn ' + fmt(E.ma) + ' mã / ' + fmt(E.pcs) + ' pcs: giao đầu mối, chốt phương án 5 mã lớn nhất', o:'Giám đốc Công nghệ + Trưởng BP DLCN', h:hanGap}); }
+      if (E.soon.length) { hd4.push({t:'Kế hoạch tiêu tồn ' + fmt(E.soon.length) + ' dòng sắp hết hạn', o:'BP DLCN + Kế hoạch', h:dmy(addD(W.asof, 7))}); act.push({lv:'P1', t:'Tiêu tồn ' + fmt(E.soon.length) + ' dòng ECN hết hạn trong 7 ngày (' + fmt(E.soonPcs) + ' pcs)', o:'BP DLCN + Kế hoạch', h:dmy(addD(W.asof, 7))}); }
+      if (E.noGia) hd4.push({t:'Bổ sung đơn giá cho mã tồn lớn để lượng hóa rủi ro', o:'BP DLCN + Kế toán', h:han});
+      h += sec('bct-g4', 'Góc 4 – ECN & rủi ro tồn kho', 'Tồn theo version cũ có nguy cơ thành hàng hủy bao nhiêu?',
+        '<div class="bct-kvs"><div class="bct-kv"><span>ECN mới trong tuần</span><b>' + fmt(E.so) + '</b> số ECN / ' + fmt(E.moiN) + ' dòng ' + cmp(E.moiN, EP && EP.moiN, fmt, null) + '</div>'
+        + '<div class="bct-kv"><span>Vừa hết hạn trong tuần, còn tồn</span><b>' + fmt(E.vuaHet) + '</b> dòng</div>'
+        + '<div class="bct-kv"><span>Quá hạn còn tồn</span><b>' + fmt(E.qh.length) + '</b> dòng / ' + fmt(E.ma) + ' mã / ' + fmt(E.pcs) + ' pcs</div>'
+        + '<div class="bct-kv"><span>Đến hạn 7 ngày tới còn tồn</span><b>' + fmt(E.soon.length) + '</b> dòng / ' + fmt(E.soonPcs) + ' pcs' + (EP ? ' (tuần trước ' + fmt(EP.soonPcs) + ' pcs)' : '') + '</div>'
+        + '<div class="bct-kv"><span>Thiếu phương án / người chịu TN / đơn giá</span><b>' + fp(pct(E.noPa, E.qh.length)) + ' / ' + fp(pct(E.noTn, E.qh.length)) + ' / ' + fp(pct(E.noGia, E.qh.length)) + '</b></div>'
+        + '<div class="bct-kv"><span>Giá trị tồn quy ra tiền</span>' + (E.noGia > E.qh.length * 0.5 ? '<b class="bct-g">Chưa cập nhật dữ liệu</b> (thiếu đơn giá; mới lượng hóa ' + fmt(E.tien) + ' đ)' : '<b>' + fmt(E.tien) + ' đ</b>') + '</div></div>'
+        + (E.top.length ? '<h4>5 mã tồn quá hạn lớn nhất</h4>' + tbl(['Mã','n:Tồn (pcs)'], E.top.map(([m,v]) => '<tr>' + td(esc(m)) + td(fmt(v), 1) + '</tr>')) : '')
+        + nd(EP ? 'Số mã quá hạn ' + (E.ma > EP.ma ? 'tăng ' : E.ma < EP.ma ? 'giảm ' : 'giữ nguyên ') + fmt(Math.abs(E.ma - EP.ma)) + ' so tuần trước.' + (E.soonPcs > (EP.soonPcs||0) * 2 && E.soonPcs > 10000 ? ' Rủi ro tuần tới tăng mạnh: ' + fmt(E.soonPcs) + ' pcs sắp hết hạn.' : '') : '', hd4)
+        + '<div class="bct-note">Tồn chuẩn = cột "Số lượng tồn kho xác nhận (1)" (tồn hiện tại trên sheet ECN V2).</div>');
+    } else h += sec('bct-g4', 'Góc 4 – ECN & rủi ro tồn kho', '', XAM(S.err.bt));
+
+    // ── GÓC 5 – mẫu / NPI ──
+    if (N) {
+      const ws = weeksBack(W, 8), nw = ws.map(nStats), hd5 = [];
+      if (N.qh) { hd5.push({t:'Kế hoạch phục hồi ' + fmt(N.qh) + ' mẫu quá hạn, ưu tiên ' + fmt(N.a3) + ' mẫu > 14 ngày', o:'Trưởng BP CN triển khai', h:han}); act.push({lv:'P1', t:'Phục hồi ' + fmt(N.qh) + ' mẫu quá hạn (ưu tiên ' + fmt(N.a3) + ' mẫu > 14 ngày)', o:'Trưởng BP CN triển khai', h:han}); }
+      if (N.chuaPH) hd5.push({t:'Cập nhật phản hồi khách hàng (cột Tình trạng mẫu) cho ' + fmt(N.chuaPH) + ' mẫu đã giao trên 14 ngày — đang ghi "Đang phát triển" nên chưa tính được pass', o:'Trưởng BP CN triển khai', h:hanGap});
+      if (N.luy != null && N.luy < MT.mauPass) hd5.push({t:'Rà nguyên nhân mẫu không pass lần đầu (màu, data, kết cấu) trên nhóm mẫu KH đã phản hồi; xem lại mục tiêu ' + MT.mauPass + '%*', o:'Trưởng BP CN triển khai', h:han});
+      const v4 = S.v4 && S.v4.loc ? pct(S.v4.thanh, S.v4.loc) : null;
+      h += sec('bct-g5', 'Góc 5 – Mẫu / NPI', 'Mẫu có giao đúng hạn, đạt ngay lần đầu không?',
+        '<div class="bct-g2"><div>' + chart(ws.map(w => w.sh), [{n:'YC nhận', c:'#9CCFB1', v:nw.map(s => s && s.nhan)}, {n:'Bàn giao', c:'#2E7D32', v:nw.map(s => s && s.giao)}], {n:'Mẫu quá hạn', c:'#C62828', v:nw.map(s => s && s.qh), f:fmt}) + '</div><div>'
+        + '<div class="bct-kv"><span>Tuần ' + W.sh + '</span><b>' + fmt(N.nhan) + '</b> YC nhận · <b>' + fmt(N.giao) + '</b> lần bàn giao ' + (NP ? '(tuần trước ' + fmt(NP.nhan) + ' / ' + fmt(NP.giao) + ')' : '') + '</div>'
+        + '<div class="bct-kv"><span>Trạng thái ' + dmy(W.asof) + '</span>' + fmt(N.tong) + ' YQ, đã giao ' + fmt(N.daGiao) + ' (' + fp(pct(N.daGiao, N.tong)) + '), <b>quá hạn ' + fmt(N.qh) + '</b> (1–7 ngày ' + fmt(N.a1) + ' · 8–14 ngày ' + fmt(N.a2) + ' · > 14 ngày ' + fmt(N.a3) + ')</div>'
+        + '<div class="bct-kv"><span>Pass lần đầu – lũy kế đến ' + dmy(W.asof) + ' (khớp tab BP CN triển khai)</span><b>' + fp(N.luy) + '</b> (' + fmt(N.luyPass) + '/' + fmt(N.luyN) + ' YQ) · trên mẫu KH đã phản hồi: <b>' + fp(N.passPH) + '</b> (' + fmt(N.luyPass) + '/' + fmt(N.luyPH) + ')'
+        + (N.chuaPH ? '<br><span class="bct-dt down">' + fmt(N.chuaPH) + ' mẫu đã giao trên 14 ngày chưa ghi phản hồi KH</span>' : '') + '</div>'
+        + '<div class="bct-kv"><span>KPI tuần (theo ngày YC — mẫu mới nhận phần lớn chưa có phản hồi KH nên pass tuần thấp)</span>pass lần đầu ' + fp(N.k1) + ' · đúng hạn ' + fp(N.k2) + ' · hồ sơ ' + fp(N.k3) + ' · không tái lỗi ' + fp(N.k4) + ' · leadtime ' + fp(N.k5) + ' → <b>KPI tổng ' + fp(N.kpi) + '</b></div>'
+        + '<div class="bct-kv"><span>Leadtime mẫu giao trong tuần</span>' + f1(N.lt18) + ' ngày từ yêu cầu · ' + f1(N.lt17) + ' ngày từ duyệt</div>'
+        + '<div class="bct-kv"><span>Chuyển đổi mẫu → đơn (V4)</span>' + (v4 != null ? '<b>' + fp(v4) + '</b> (' + fmt(S.v4.thanh) + '/' + fmt(S.v4.loc) + ' mẫu đã duyệt) · ' + fp(pct(S.v4.thanh, N.tong)) + ' tổng YC' : 'Chưa cập nhật dữ liệu') + '</div></div></div>'
+        + nd('Mẫu quá hạn ' + (NP ? (N.qh > NP.qh ? 'tăng từ ' + fmt(NP.qh) + ' lên ' + fmt(N.qh) : N.qh < NP.qh ? 'giảm từ ' + fmt(NP.qh) + ' xuống ' + fmt(N.qh) : 'giữ ở ' + fmt(N.qh)) : fmt(N.qh)) + '. Pass lần đầu lũy kế ' + fp(N.luy) + ' so mục tiêu ' + MT.mauPass + '%* (tuần ' + W.sh + ' chỉ ' + fmt(N.k1n) + '/' + fmt(N.nhan) + ' YC đã pass vì ' + fmt(N.nhanChuaPH) + ' mẫu chưa có phản hồi KH); đúng hạn tuần ' + fp(N.k2) + ' so ' + MT.mauDh + '%*.', hd5)
+        + '<div class="bct-note">Cùng quy tắc tab BP CN triển khai: quá hạn = chưa bàn giao và đã qua DKHT tại mốc chốt; KPI tuần nhóm theo ngày yêu cầu (1). Số liệu theo PIC không đưa vào báo cáo (không chấm điểm, không xếp loại).</div>');
+    } else h += sec('bct-g5', 'Góc 5 – Mẫu / NPI', '', XAM(S.err.npi));
+
+    // ── GÓC 6 – khách hàng ──
+    if (N || E) {
+      const m = {}; const add = (k, f, v) => { if (!k) return; const key = nz(k); m[key] = m[key] || {ten:k}; m[key][f] = v; };
+      if (N) { N.kh.slice(0,6).forEach(([k,v]) => add(k, 'mau', v)); N.qhKh.slice(0,6).forEach(([k,v]) => add(k, 'mqh', v)); }
+      if (E) E.kh.slice(0,6).forEach(([k,v]) => { add(k, 'pcs', v.pcs); add(k, 'dong', v.n); });
+      const L6 = Object.values(m).sort((a,b) => (b.pcs||0) - (a.pcs||0) || (b.mau||0) - (a.mau||0));
+      const sam = E && E.pcs ? E.kh.filter(([k]) => /samsung|sev/i.test(k)).reduce((s,[,v]) => s + v.pcs, 0) : 0;
+      h += sec('bct-g6', 'Góc 6 – Khách hàng', 'Khách hàng nào đang tập trung rủi ro?',
+        tbl(['Khách hàng','n:Mẫu đang quản lý','n:Mẫu quá hạn','n:Tồn ECN quá hạn (pcs)','n:Dòng ECN quá hạn'], L6.map(x => '<tr>' + td(esc(x.ten)) + td(x.mau != null ? fmt(x.mau) : '—', 1) + td(x.mqh != null ? fmt(x.mqh) : '—', 1) + td(x.pcs != null ? fmt(x.pcs) : '—', 1) + td(x.dong != null ? fmt(x.dong) : '—', 1) + '</tr>'))
+        + (N && N.qhPl.length ? '<div class="bct-small"><b>Mẫu quá hạn theo nhóm khách hàng:</b> ' + N.qhPl.map(([k,v]) => esc(k) + ' ' + fmt(v)).join(' · ') + '</div>' : '')
+        + nd((sam && E.pcs ? 'Samsung chiếm ' + fp(pct(sam, E.pcs)) + ' tồn ECN quá hạn. ' : '') + '"—" = khách hàng không nằm trong top của chỉ số đó; tên khách hàng ghi theo từng nguồn (DATA_NPI / ECN V2).'));
+    }
+
+    // ── GÓC 7 – nhà máy ──
+    if (N) {
+      const ld = nmLead(), qhN = Object.fromEntries(N.qhNm), brN = Bv ? Object.fromEntries(Bv.nm.map(x => [x.k, x.v])) : {};
+      const nms = Object.keys(ld).sort((a,b) => ld[b].n - ld[a].n);
+      h += sec('bct-g7', 'Góc 7 – Nhà máy', 'GS1, GS5, GS6 khác nhau thế nào?',
+        tbl(['Nhà máy','n:Số mẫu','n:Leadtime TB (ngày)','n:Mẫu quá hạn','n:Mã Bravo sửa > 1 lần tuần ' + W.sh], nms.map(k => '<tr>' + td('<b>' + esc(k) + '</b>') + td(fmt(ld[k].n), 1) + td(ld[k].c ? f1(ld[k].s / ld[k].c) : '–', 1) + td(fmt(qhN[k]||0), 1) + td(fmt(brN[k] || brN[String(k).toUpperCase()] || 0), 1) + '</tr>'))
+        + nd((() => { const a = nms.filter(k => ld[k].c >= 20).map(k => ({k, v:ld[k].s/ld[k].c})).sort((x,y) => y.v - x.v); return a.length >= 2 ? esc(a[0].k) + ' có leadtime mẫu dài hơn ' + esc(a[a.length-1].k) + ' ' + fp(pct(a[0].v - a[a.length-1].v, a[a.length-1].v)) + '.' : 'Chưa đủ dữ liệu so sánh.'; })()
+          + ' Mã Bravo sửa > 1 lần gom theo tiền tố kho (GS1/GS5/GS6).'));
+    }
+
+    // ── GÓC 8 – nguồn lực & máy làm mẫu ──
+    {
+      let b8 = '';
+      if (K && K.luot) b8 += '<div class="bct-kv"><span>Giờ máy KBA làm mẫu tuần ' + W.sh + '</span><b>' + f1(K.gio) + ' giờ</b> · ' + fmt(K.luot) + ' lượt · phút/mã trung vị ' + f1(K.ptm) + '</div>';
+      else b8 += '<div class="bct-kv"><span>Giờ máy KBA làm mẫu tuần ' + W.sh + '</span>' + XAM(K ? 'file KBA mới dừng ở ' + dmy(K.den) + (K.den ? ' (trễ ' + fmt((W.asof - K.den)/86400000) + ' ngày)' : '') : S.err.kba) + '</div>';
+      if (K) b8 += '<div class="bct-small">Cả kỳ ' + dmy(K.tu) + ' – ' + dmy(K.den) + ': ' + fmt(K.tong) + ' giờ máy (chi tiết ở tab ⏱ TG làm mẫu KBA).</div>';
+      const tai = {}; bpDo.forEach(x => S.T[x.b.k].forEach(t => { const asof = W.asof; if (!t.pic || (t.ht ? t.ht <= asof : t.done)) return; const k = t.pic.trim(); tai[k] = tai[k] || {mo:0, qh:0, bp:x.b.ten}; tai[k].mo++; if (t.kt && t.kt < asof) tai[k].qh++; }));
+      const tL = Object.entries(tai).sort((a,b) => b[1].mo - a[1].mo).slice(0,10);
+      if (tL.length) b8 += '<h4>Tải việc đang mở theo người (để điều phối, không chấm điểm)</h4>' + tbl(['Người phụ trách','Bộ phận','n:Việc đang mở','n:Trong đó quá hạn'], tL.map(([k,v]) => '<tr>' + td(esc(k)) + td(esc(v.bp)) + td(fmt(v.mo), 1) + td(fmt(v.qh), 1) + '</tr>'));
+      if (Bv && Bv.nguoi.length) b8 += '<div class="bct-small"><b>Mã Bravo khai báo trong tuần (đã tách tài khoản nhập hàng loạt):</b> ' + Bv.nguoi.slice(0,6).map(([k,v]) => esc(k) + ' ' + fmt(v)).join(' · ') + '</div>';
+      h += sec('bct-g8', 'Góc 8 – Nguồn lực & máy làm mẫu', 'Giờ máy KBA dùng có hiệu quả không; ai đang quá tải?', b8);
+    }
+
+    // ── GÓC 9 – chất lượng dữ liệu ──
+    {
+      const fx = [];
+      const tk = S.T.thietke; if (tk && tk.allRows !== tk.length) fx.push(['Thiết kế – Chế bản: ' + fmt(tk.length) + ' việc theo quy tắc tab riêng, sheet có ' + fmt(tk.allRows) + ' dòng có dữ liệu (tab Họp tuần đếm cả dòng không có STT)', 'Hai tab báo số khác nhau', 'Thống nhất 1 quy tắc / dọn dòng không STT']);
+      bpDo.forEach(x => { if (x.s.noPic) fx.push([esc(x.b.ten) + ': ' + fmt(x.s.noPic) + ' việc đang mở chưa có PIC', 'Không quy được trách nhiệm', 'Bổ sung PIC']); });
+      bpDo.forEach(x => { const n = S.T[x.b.k].filter(t => t.lechTT).length; if (n) fx.push([esc(x.b.ten) + ': ' + fmt(n) + ' việc đã có ngày hoàn thành thực tế nhưng cột Tình trạng chưa ghi "Hoàn thành"', 'Tab Họp tuần (đếm theo Tình trạng) và báo cáo này (theo Cảnh báo tiến độ) ra % hoàn thành khác nhau', 'Cập nhật cột Tình trạng']); });
+      if (N && N.chuaPH) fx.push(['DATA_NPI: ' + fmt(N.chuaPH) + ' mẫu đã giao trên 14 ngày, cột Tình trạng mẫu chưa ghi phản hồi khách hàng', 'Pass lần đầu bị tính thấp (chỉ ' + fmt(N.luyPH) + '/' + fmt(N.luyN) + ' YQ có phản hồi)', 'BP CN triển khai cập nhật phản hồi KH']);
+      if (N && N.future) fx.push(['DATA_NPI: ' + fmt(N.future) + ' dòng có ngày bàn giao sau hôm nay', 'Nghi ngày bàn giao nhập sai', 'Kiểm tra lại các dòng này']);
+      if (E && E.qh.length && E.noGia / E.qh.length > 0.5) fx.push(['ECN: ' + fp(pct(E.noGia, E.qh.length)) + ' dòng quá hạn còn tồn thiếu đơn giá', 'Không lượng hóa được rủi ro tiền', 'Bổ sung đơn giá trên sheet ECN']);
+      const F2 = fresh(); [['Công việc', F2.task], ['Bravo', F2.bravo], ['ECN', F2.ecn], ['DATA_NPI', F2.npi], ['KBA', F2.kba]].forEach(([n,d]) => { if (!d || (W.asof - d)/86400000 > STALE) fx.push([n + ': dữ liệu mới nhất ' + (d ? dmy(d) : 'chưa có'), 'Chỉ số liên quan hiện Xám', 'Cập nhật / đồng bộ nguồn']); });
+      let b9 = fx.length ? tbl(['Phát hiện','Ảnh hưởng','Cần làm'], fx.map(f => '<tr>' + td(f[0]) + td(esc(f[1])) + td(esc(f[2])) + '</tr>')) : '<p>Không phát hiện vấn đề dữ liệu.</p>';
+      if (S.nk) b9 += '<h4>Nhật ký nguồn dữ liệu (tab ⚙ Cài đặt)</h4><div class="bct-nk">' + S.nk.map(r => '<span class="bct-nki ' + nkDen(r) + '">' + esc(r.ten) + '<small>' + esc(r.luc || '—') + '</small></span>').join('') + '</div>';
+      else b9 += XAM('nhật ký nguồn: ' + (S.err.nk || ''));
+      h += sec('bct-g9', 'Góc 9 – Chất lượng dữ liệu báo cáo', 'Số có đủ tin để ra quyết định không?', b9);
+    }
+
+    // ── GÓC 10 – dự án trọng điểm, kế hoạch triển khai & savecost (Phòng CN GSQV, đọc từ mục Nội bộ GSQV) ──
+    const G10 = g10(W);
+    if (G10) {
+      const T = G10.tdh, Kh = G10.kh, V = G10.vd, hd10 = [];
+      let b = '';
+      if (T) {
+        if (T.tre.length) { hd10.push({t:'Cập nhật mốc mới / tháo vướng cho ' + fmt(T.tre.length) + ' dự án tự động hóa trễ hạn: ' + T.tre.slice(0,4).map(p => esc(p.ma)).join(', '), o:'Phòng CN GSQV', h:han}); act.push({lv:'P1', t:'Tự động hóa GSQV: ' + fmt(T.tre.length) + ' dự án trễ hạn — chốt mốc mới', o:'Phòng CN GSQV', h:han}); }
+        if (T.cu) hd10.push({t:'Cập nhật tình trạng dự án tự động hóa (lần cuối ' + dmy(T.upd) + ')', o:'Phòng CN GSQV', h:hanGap});
+        b += '<h4>Dự án tự động hóa / savecost <small class="bct-g">cập nhật ' + dmy(T.upd) + (T.cu ? ' · cũ ' + fmt((W.asof - T.upd)/86400000) + ' ngày' : '') + '</small></h4>'
+          + '<div class="bct-kvs"><div class="bct-kv"><span>Số dự án</span><b>' + fmt(T.n) + '</b> · đang triển khai ' + fmt(T.dang) + ' · vướng mắc ' + fmt(T.vuong) + ' · hoàn thành ' + fmt(T.xong) + '</div>'
+          + '<div class="bct-kv"><span>Trễ hạn</span><b' + (T.tre.length ? ' style="color:#C62828"' : '') + '>' + fmt(T.tre.length) + '</b> dự án</div>'
+          + '<div class="bct-kv"><span>Đầu tư dự kiến</span><b>' + ty(T.dauTu) + '</b></div>'
+          + '<div class="bct-kv"><span>Tiết kiệm dự kiến (khi đủ dự án)</span><b>' + tr(T.tk) + '/tháng</b> · đang vận hành ' + tr(T.tkRun) + '/tháng</div>'
+          + '<div class="bct-kv"><span>Hoàn vốn chung</span><b>' + (T.tkCo ? f1(T.dauTuCo / T.tkCo) + ' tháng' : '–') + '</b> (dự án có cả đầu tư và tiết kiệm)</div></div>'
+          + tbl(['Mã','Dự án','Giai đoạn','n:%','n:Đầu tư','n:Tiết kiệm/tháng','n:Hạn','Cảnh báo','Bước tiếp theo'], T.ds.map(p => '<tr class="' + (p.tre ? 'r' : p.xong ? 'g' : '') + '">' + td('<span style="white-space:nowrap">' + esc(p.ma) + '</span>') + td(esc(p.ten)) + td(esc(p.gd)) + td(p.pct != null ? fmt(p.pct*100) + '%' : '–', 1)
+            + td(p.tong ? ty(p.tong) : '–', 1) + td(p.tk ? tr(p.tk) : '–', 1) + td(p.han ? dmy(p.han) : '–', 1) + td(esc(p.warn || '')) + td(esc(p.next || '')) + '</tr>'))
+          + '<div class="bct-note">Đầu tư, tiết kiệm là số <b>dự kiến</b> của Phòng CN GSQV (IPAM), chưa được Tài chính – Kế toán xác nhận — chưa dùng làm savecost chính thức. "Đang vận hành" = dự án đã chạy (một phần) theo cột trạng thái.</div>';
+      } else b += '<h4>Dự án tự động hóa / savecost</h4>' + XAM(S.err.tdh);
+      if (Kh) {
+        if (Kh.cu) { hd10.push({t:'Cập nhật Kế hoạch 30–60 ngày (dữ liệu dừng ở ' + dmy(Kh.ngay) + ')', o:'Phòng CN GSQV', h:hanGap}); act.push({lv:'P1', t:'Kế hoạch 30–60 ngày GSQV dừng ở ' + dmy(Kh.ngay) + ' — cập nhật tiến độ', o:'Phòng CN GSQV', h:hanGap}); }
+        b += '<h4>Kế hoạch triển khai 30–60 ngày <small class="bct-g">dữ liệu đến ' + dmy(Kh.ngay) + '</small></h4>'
+          + (Kh.cu ? '<div class="bct-xam">⚪ Dữ liệu cũ ' + fmt((W.asof - Kh.ngay)/86400000) + ' ngày — chưa dùng để đánh giá tiến độ tuần</div>' : '')
+          + '<div class="bct-kvs"><div class="bct-kv"><span>Hoàn thành chung</span><b>' + fp(Kh.overall) + '</b> · việc nhỏ xong ' + fmt(Kh.xong) + '/' + fmt(Kh.n) + '</div>'
+          + '<div class="bct-kv"><span>Quá hạn chưa xong (tại ' + dmy(W.asof) + ')</span><b' + (Kh.qh ? ' style="color:#C62828"' : '') + '>' + fmt(Kh.qh) + '</b> việc nhỏ</div></div>'
+          + tbl(['Mục','Phụ trách','n:Hạn','n:Việc','n:Xong','n:Quá hạn','n:% thực hiện'], Kh.muc.map(m => '<tr>' + td(esc(m.name)) + td(esc(m.owner || '')) + td(m.due ? dmy(m.due) : '–', 1) + td(fmt(m.n), 1) + td(fmt(m.xong), 1) + td(fmt(m.qh), 1) + td(fp(m.pct), 1) + '</tr>'))
+          + (Kh.duan.length ? '<div class="bct-small"><b>Dự án cải tiến trọng điểm (mục 1):</b> ' + Kh.duan.map(p => esc(p.name) + (p.lead ? ' — chủ trì ' + esc(p.lead) : '') + (p.exe ? ', thực hiện ' + esc(p.exe) : '') + (p.st ? ' · ' + esc(p.st) : ' · chưa cập nhật tiến độ')).join('; ') + '</div>' : '');
+      } else b += '<h4>Kế hoạch triển khai 30–60 ngày</h4>' + XAM(S.err.kh);
+      if (V) b += '<h4>Theo dõi vấn đề (hạng mục cải tiến)</h4><div class="bct-small">' + fmt(V.n) + ' hạng mục · ' + V.tt.map(([k,v]) => esc(k) + ' ' + fmt(v)).join(' · ') + ' · đang mở quá hạn <b>' + fmt(V.qh.length) + '</b>' + (V.qh.length ? ': ' + V.qh.slice(0,4).map(x => esc(x.hangMuc)).join('; ') : '') + '</div>';
+      const r10 = T && T.tre.length ? 'r' : (Kh && Kh.cu) || (T && T.cu) ? 'n' : 'g';
+      h += sec('bct-g10', 'Góc 10 – Dự án trọng điểm, kế hoạch triển khai & savecost', 'Phòng CN GSQV · đọc từ mục 🏭 Nội bộ GSQV · ' + pill(r10), b
+        + nd((T ? fmt(T.tre.length) + '/' + fmt(T.n) + ' dự án tự động hóa trễ hạn; tiết kiệm dự kiến khi đủ dự án ' + tr(T.tk) + '/tháng, đang vận hành ' + tr(T.tkRun) + '/tháng. ' : '') + (Kh && Kh.cu ? 'Kế hoạch 30–60 ngày chưa được cập nhật từ ' + dmy(Kh.ngay) + ' nên chưa đo được tiến độ.' : ''), hd10));
+    }
+
+    // ── nhận định – đánh giá & công việc theo bộ phận (vấn đề tuần trước → tuần này) ──
+    const ND = ndbp(W, P, addD(W.b, 5), addD(W.b, 2));
+    {
+      const IC = {xl:'✅ Đã xử lý: ', ton:'⏳ Còn tồn: ', moi:'🆕 Mới phát sinh: '};
+      const cards = ND.out.map(o => {
+        if (!o.s) return '<div class="bct-bpc n"><div class="bct-bph"><b>BP ' + esc(o.b.ten) + '</b>' + pill('n') + '</div>' + XAM(o.xam) + '</div>';
+        return '<div class="bct-bpc ' + o.r + '"><div class="bct-bph"><b>BP ' + esc(o.b.ten) + '</b>' + pill(o.r) + '</div>'
+          + '<div class="bct-small" style="margin-top:0">' + o.dg + '</div>'
+          + '<h5>Vấn đề tuần ' + esc(P.sh) + ' → ' + esc(W.sh) + '</h5>' + (o.so.length ? '<ul class="bct-is">' + o.so.map(x => '<li class="' + x.c + '">' + IC[x.c] + esc(x.t) + (x.d === 'up' ? ' <span class="bct-dt up">▲ tốt lên</span>' : x.d === 'down' ? ' <span class="bct-dt down">▼ xấu đi</span>' : '') + '</li>').join('') + '</ul>' : '<div class="bct-small">Không có vấn đề nổi bật cả 2 tuần.</div>')
+          + (o.con.length ? '<div class="bct-small"><b>Việc quá hạn mang sang còn mở:</b> ' + o.con.slice(0,3).map(t => '"' + esc(t.nd.slice(0,60)) + '" (hạn ' + dm(t.kt) + ')').join('; ') + (o.con.length > 3 ? ' … +' + (o.con.length - 3) : '') + '</div>' : '')
+          + (o.tdL.length ? '<div class="bct-small"><b>Việc ưu tiên trọng điểm đang mở:</b> ' + o.tdL.map(([k,v]) => esc(k) + ' ' + fmt(v.mo) + ' việc' + (v.qh ? ' (<span style="color:#C62828">' + fmt(v.qh) + ' quá hạn</span>)' : '')).join(' · ') + '</div>' : '')
+          + '<h5>Công việc đề xuất</h5><ol class="bct-cv">' + o.cv.map(c => '<li>' + esc(c.nd) + ' — <i>' + esc(o.b.ng) + '</i> · hạn ' + dmy(c.hd) + ' ' + giaoBtn(Object.assign({bp:o.b.k}, c)) + '</li>').join('') + '</ol></div>';
+      }).join('');
+      h += sec('bct-ndbp', 'Nhận định – đánh giá & công việc theo bộ phận', 'so vấn đề ' + P.sh + ' với ' + W.sh + ' · cùng cách tổng hợp khối B tab Họp tuần · không chấm điểm cá nhân',
+        '<div class="bct-small" style="margin-top:0">Tổng hợp 4 bộ phận: <b>' + fmt(ND.tong.xl) + '</b> vấn đề tuần trước đã xử lý · <b>' + fmt(ND.tong.ton) + '</b> còn tồn · <b>' + fmt(ND.tong.moi) + '</b> mới phát sinh.</div>'
+        + '<div class="bct-bpg">' + cards + '</div>'
+        + '<div class="bct-note">Vấn đề tuần trước tính lại theo dữ liệu tại mốc chốt ' + dmy(P.asof) + ' rồi đối chiếu với ' + dmy(W.asof) + '. Bấm <b>➕ Giao</b> để điền sẵn việc vào mục D. Giao việc mới (tab Họp tuần) — anh chọn Nhóm, PIC rồi bấm Giao việc. Owner ghi theo vai trò, không ghi tên.</div>');
+    }
+
+    // ── mục chưa có dữ liệu ──
+    const thieu = [['Chất lượng & sai hỏng sản xuất (TL sai hỏng, giá trị vượt định mức, NCR/CAR, phản hồi khách hàng, QPN)', 'SPM chưa lấy số từ dashboard Chất lượng GSQV', 'Tab QLCL_TUAN (số tổng hợp Tab 8)'],
+      ['Định mức (lệnh định mức = 0, setting so định mức chỉnh máy)', 'Chưa có chỉ số tuần', 'Dashboard GSQV, Bravo'],
+      ['OEE, giờ dừng máy, chuyển đổi mã', 'SPM không có dữ liệu máy sản xuất', 'GS6 Control Tower (tạm tính, chỉ GS6); QV1, GS5, GS1 chờ MES'],
+      ['Savecost chính thức (đã xác nhận)', 'Mới có số dự kiến của dự án tự động hóa GSQV (góc 10); các dự án cải tiến khác chưa có bảng', 'Bảng savecost theo dự án, Tài chính – Kế toán xác nhận'],
+      ['Giá trị tiền của tồn ECN', E ? fp(pct(E.noGia, E.qh.length)) + ' dòng quá hạn thiếu đơn giá' : 'Thiếu đơn giá', 'Bổ sung đơn giá trên sheet ECN'],
+      ['Số liệu Phòng CN GSQV: QTSX ban hành lặp lại, kiểm soát mẫu QV', 'Đã lấy dự án tự động hóa, kế hoạch 30–60 ngày, theo dõi vấn đề (góc 10); QTSX & mẫu QV chưa đưa vào', 'Tab QTCN, MAU (Sheet 16sk2)'],
+      ['Tiêu chuẩn – Quy định (ban hành, quá hạn rà soát)', 'Tab trên SPM chưa làm', 'Sổ ban hành tiêu chuẩn Phòng CN GSQV'],
+      ['Issue Log khối CN', 'Tab trên SPM chưa làm', 'Sheet "Dashboard Theo Dõi Vấn Đề - Goldsun"']];
+    if (!(K && K.luot)) thieu.push(['Giờ máy KBA làm mẫu theo tuần', K ? 'File KBA dừng ở ' + dmy(K.den) : 'Chưa đọc được KBA_LUOT', 'Chép file KBA mới hằng tuần']);
+    if (!giaoTong) thieu.push(['Việc giao tại họp tuần trước', 'Chưa giao việc qua mục D tab Họp tuần', 'Bắt đầu giao việc qua mục D từ họp tuần kế']);
+    h += sec('bct-thieu', 'Mục chưa có dữ liệu', 'giữ tiêu đề, đèn Xám cho đến khi nối được nguồn', tbl(['Mục','Trạng thái','Lý do','Nguồn có thể nối'], thieu.map(t => '<tr class="n">' + td(esc(t[0])) + td(pill('n')) + td(esc(t[1])) + td(esc(t[2])) + '</tr>')));
+
+    // ── ưu tiên tuần tới + nhận định trước họp ──
+    const uu = act.slice(0, 8);
+    h += sec('bct-uu', 'Ưu tiên tuần tới', 'tự sinh theo quy tắc từ các góc trên',
+      uu.length ? tbl(['Mức','Việc','Người chịu trách nhiệm','n:Hạn'], uu.map(a => '<tr>' + td('<span class="bct-lv ' + a.lv + '">' + a.lv + '</span>') + td(a.t) + td(esc(a.o)) + td(esc(a.h), 1) + '</tr>')) : '<p>Không có việc ưu tiên phát sinh.</p>');
+    const ndL = ['Đèn chung ' + esc(W.lb) + ': ' + {g:'Xanh', a:'Vàng', r:'Đỏ', n:'chưa đủ số'}[chung] + ' (' + dem.r + ' Đỏ / ' + rows.length + ' chỉ số).'];
+    rows.filter(x => x.r === 'r' || x.r === 'a').forEach(x => ndL.push((x.r === 'r' ? '🔴 ' : '🟡 ') + x.K.ten + ': ' + x.K.f(x.v).replace(/<[^>]+>/g,'') + ' (tuần trước ' + x.K.f(x.p).replace(/<[^>]+>/g,'') + ', mục tiêu ' + x.K.mtTxt + ')' + (x.do2 ? ' – Đỏ 2 tuần liền' : '') + '.'));
+    if (uu.length) ndL.push('Ưu tiên tuần tới: ' + uu.slice(0,3).map(a => a.t.replace(/<[^>]+>/g,'') + ' (' + a.o + ')').join('; ') + '.');
+    if (ND.tong.ton || ND.tong.moi) ndL.push('Vấn đề theo bộ phận so ' + P.sh + ': ' + ND.tong.xl + ' đã xử lý, ' + ND.tong.ton + ' còn tồn, ' + ND.tong.moi + ' mới phát sinh.');
+    h += sec('bct-ndh', 'Nhận định trước họp', 'tự sinh từ dữ liệu — kết luận họp ghi ở mục bên dưới, giao việc qua mục D tab 📅 Họp tuần', '<div class="bct-pre">' + esc(ndL.join('\n').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&')) + '</div>');   // các dòng đã esc sẵn → bỏ esc lần 2
+    h += sec('bct-giaod', 'Giao việc tuần', 'mục D (chuyển từ tab Họp tuần) · ghi thẳng vào sheet công việc của bộ phận · nút ➕ Giao ở các mục trên điền sẵn vào đây', '<div id="bct-dslot"></div>' + theoDoiGiao(W, P));
+    h += sec('bct-kl', 'Kết luận họp, báo cáo – biên bản – infographic & theo dõi giao việc', esc(W.lb) + ' · như mục 9.12 GS6 Control Tower · lưu kết luận cần mã PIN', klSection(W, P));
+    h += sec('bct-info', 'Infographic tuần – bản dựng 1 trang', 'nguồn để chụp file PNG/PDF · ' + (duThao(S.ver || (klOf(W.tag) ? '1.0' : '0.1')) ? 'bản trước họp' : 'bản chốt sau họp (có kết luận)'), infoSection(W, {rows, chung, dem, diem, qd, uu, nd:ND, tm:tm.join(' ')}));
+    h += '<div class="bct-foot">GoldSun SPM · Báo cáo tuần Khối CN-KT · ' + esc(W.lb) + ' · C3 – Nội bộ · dữ liệu đọc lúc ' + (S.at ? S.at.toLocaleString('vi-VN') : '–') + '</div>';
+    const pd = panelD(); if (pd && pd.parentNode) pd.parentNode.removeChild(pd);
+    root.innerHTML = h;
+    fitIG();
+    const slot = $('bct-dslot'); if (slot && pd) { slot.appendChild(pd); if (!S.dInit) { S.dInit = 1; initD(); } }
+  }
+  function srcLine(F){
+    const it = [];
+    BP.forEach(b => it.push(S.T[b.k] ? '✓ CV ' + esc(b.ten) + ' (' + fmt(S.T[b.k].length) + ')' : '<b class="bct-err">✕ CV ' + esc(b.ten) + ': ' + esc(S.err[b.k]||'') + '</b>'));
+    it.push(S.B ? '✓ Bravo ' + fmt(S.B.bravo.length) + ' mã (đến ' + dmy(F.bravo) + ') · ECN ' + fmt(S.B.ecn.length) + ' dòng (đến ' + dmy(F.ecn) + ')' : '<b class="bct-err">✕ Bravo/ECN: ' + esc(S.err.bt||'') + '</b>');
+    it.push(NPI().length ? '✓ DATA_NPI ' + fmt(NPI().length) + ' YQ (đến ' + dmy(F.npi) + ')' : '<b class="bct-err">✕ DATA_NPI: ' + esc(S.err.npi||'chưa nạp') + '</b>');
+    it.push(S.kba ? '✓ KBA ' + fmt(S.kba.length) + ' lượt (đến ' + dmy(F.kba) + ')' : '⚪ KBA: ' + esc(S.err.kba||''));
+    it.push(S.v4 ? '✓ V4' : '⚪ V4: ' + esc(S.err.v4||''));
+    it.push(S.nk ? '✓ Nhật ký nguồn' : '⚪ Nhật ký nguồn: ' + esc(S.err.nk||''));
+    return it.join(' · ');
+  }
+
+  // ── điều hướng: group Họp tuần có 2 tab con ──
+  function nav(wrap, l2, ph){
+    if (ph) ph.classList.remove('show');
+    wrap.classList.add('open');
+    l2.innerHTML = '<button class="l2-btn active" data-sub="tab-hoptuan" onclick="BCT.tab(this)">📅 Họp tuần</button><button class="l2-btn" data-sub="tab-bct" onclick="BCT.tab(this)">📑 Báo cáo tuần</button>';
+    show('tab-hoptuan');
+  }
+  function show(id){
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    const el = $(id); if (el) el.classList.add('active');
+    if (id === 'tab-hoptuan') setTimeout(() => { if (window.HT_init) window.HT_init(); }, 50);
+    else enter();
+  }
+  async function enter(force){
+    const root = $('bct-root'); if (!root) return;
+    if (!S.at || force) root.innerHTML = '<div class="bct-load"><span class="bct-spin"></span>Đang tổng hợp báo cáo tuần từ 4 sheet công việc, Bravo, ECN, DATA_NPI, KBA (lần đầu khoảng 30–60 giây)…</div>';
+    try { await load(force); render(); }
+    catch(e) { root.innerHTML = '<div class="bct-warn">Không tạo được báo cáo: ' + esc(e.message) + ' <button class="bct-btn" onclick="BCT.reload()">↻ Thử lại</button></div>'; }
+  }
+  // ── thao tác: lưu kết luận + link, giao việc sang mục D, xuất PNG infographic ──
+  function dr(el){ const W = S.wk; if (!W) return; const d = (S.draft[W.tag] = S.draft[W.tag] || {}); d[el.dataset.f] = el.value; d._t = 1; }
+  async function xacThuc(){
+    const W = S.wk, tag = W.tag, el = $('bct-pin'), pin = el ? el.value.trim() : '', say = (t, loi) => { S.klMsg = {tag, t, loi}; const m = $('bct-kl-msg'); if (m) { m.textContent = t; m.style.color = loi ? '#B71C1C' : ''; } };
+    if (!/^\d{6}$/.test(pin)) return say('Mã PIN gồm đúng 6 chữ số.', 1);
+    say('⏳ Đang xác thực…');
+    try { const r = await apiPost({action:'checkPin', pin}); S.pin = {pin, ten:r.ten, vai:r.vai}; S.klMsg = {tag, t:'✓ Xác thực thành công – có thể lưu kết luận.'}; render(); go('bct-kl'); }
+    catch(e) { if (el) el.value = ''; say('Xác thực thất bại: ' + msg(e), 1); }
+  }
+  function thoat(){ S.pin = null; S.klMsg = null; render(); go('bct-kl'); }
+  async function luuKL(){
+    const W = S.wk, tag = W.tag, d = S.draft[tag] || {}, say = (t, loi) => { S.klMsg = {tag, t, loi}; const m = $('bct-kl-msg'); if (m) { m.textContent = t; m.style.color = loi ? '#B71C1C' : ''; } };
+    if (!S.pin) return say('Nhập mã PIN và bấm Xác thực trước.', 1);
+    const lines = String(d.kl || '').split('\n').map(x => x.trim()).filter(Boolean);
+    if (!lines.length) return say('Nhập ít nhất 1 dòng kết luận.', 1);
+    const R = klOf(tag), kl = lines.join('\n');
+    if (R && R.KetLuan === kl && R.ChuTri === d.chair && R.ThanhPhan === d.att) return say('Không có gì thay đổi so với bản đã lưu.');
+    say('⏳ Đang lưu…');
+    try {
+      await apiPost({action:'saveConclusion', pin:S.pin.pin, tuan:tag, chuTri:d.chair || '', thanhPhan:d.att || '', ketLuan:kl});
+      S.api = await loadApi(); delete S.draft[tag];
+      S.klMsg = {tag, t:'✓ Đã lưu kết luận ' + W.sh + ' lúc ' + new Date().toLocaleTimeString('vi-VN') + ' — yêu cầu Claude "chạy báo cáo tuần chính thức ' + W.sh + '".'}; render(); go('bct-kl');
+    } catch(e) { if (/PIN/.test(msg(e))) S.pin = null; say('Lưu thất bại: ' + msg(e), 1); if (!S.pin) { render(); go('bct-kl'); } }
+  }
+  function giao(i){
+    const g = S.giaoL[i]; if (!g) return;
+    const set = (id, v) => { const el = $(id); if (el != null && v != null) el.value = v; };
+    if (g.bp && HT_BP[g.bp]) { set('ht-d-bp', g.bp); if (typeof htUpdateNhomOptions === 'function') htUpdateNhomOptions(); }
+    set('ht-d-noidung', strip(g.nd)); set('ht-d-ketqua', strip(g.ket || '')); set('ht-d-uutien', g.ut || 'Ưu tiên 1'); set('ht-d-duan', g.duan || '');
+    if (g.hd) set('ht-d-han', g.hd.getFullYear() + '-' + pad(g.hd.getMonth()+1) + '-' + pad(g.hd.getDate()));
+    const st = $('ht-d-status'), nd = $('ht-d-noidung');
+    if (st) { st.textContent = '📑 Đã điền sẵn từ Báo cáo tuần ' + (S.wk ? S.wk.sh : '') + ' — anh kiểm tra Bộ phận, chọn Nhóm, PIC rồi bấm 💾 Giao việc.'; st.style.color = '#1B5E20'; }
+    go('bct-giaod'); if (nd) setTimeout(() => nd.focus({preventScroll:true}), 500);
+  }
+  function go(id){ const el = $(id); if (el) el.scrollIntoView({block:'start', behavior:'smooth'}); }
+  function loadH2C(){ return window.html2canvas ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload = ok; s.onerror = () => no(new Error('Không tải được thư viện xuất ảnh (cần mạng)')); document.head.appendChild(s); }); }
+  async function png(btn){
+    const g0 = $('bct-ig'), W = S.wk; if (!g0 || !W) return;
+    const el = g0.cloneNode(true); el.id = 'bct-ig-png'; el.style.cssText = 'position:fixed;left:-20000px;top:0;transform:none'; ($('tab-bct') || document.body).appendChild(el);
+    const t = btn.textContent; btn.disabled = true; btn.textContent = 'Đang xuất ảnh…';
+    try { await loadH2C();
+      const cv = await html2canvas(el, {scale:1.2, backgroundColor:'#ffffff', logging:false, windowWidth:1700});
+      const a = document.createElement('a'); a.href = cv.toDataURL('image/png');
+      a.download = tenFile('InfographicBaoCaoTuan', W, S.ver || (klOf(W.tag) ? '1.0' : '0.1'), 'png');
+      document.body.appendChild(a); a.click(); a.remove(); }
+    catch(e) { btn.insertAdjacentHTML('afterend', ' <span class="bct-err">Không xuất được ảnh: ' + esc(e.message) + '</span>'); }
+    finally { el.remove(); btn.disabled = false; btn.textContent = t; }
+  }
+  setTimeout(() => { try { panelD(); } catch(e) {} }, 0);   // chuyển mục D ngay khi trang tải
+  return {
+    nav, enter, reload: () => enter(true), soLieu, moD, igMo, igDong, dr, luuKL, xacThuc, thoat, giao, go, png, infoMo, infoDong,
+    datVer(v){ S.ver = v || null; render(); },   // Claude dựng file: v0.x dự thảo / v1.0 chính thức
+    tenFile: (loai, ver, ext) => tenFile(loai, S.wk, ver, ext),
+    tab(btn){ btn.parentNode.querySelectorAll('.l2-btn').forEach(b => b.classList.toggle('active', b === btn)); show(btn.dataset.sub); },
+    chonTuan(ms){ S.wk = week(new Date(+ms)); render(); },
+    inPDF(){ document.body.classList.add('bct-printing'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('bct-printing'), 500); }, 50); },
+    _s: S, _week: week,
+  };
+})();
+</script>
+<!-- BCT:END JS -->
 </body>
 </html>
