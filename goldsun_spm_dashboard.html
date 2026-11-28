@@ -5357,11 +5357,85 @@ function initCharts() {
   }
 
   const bc=DATA.bcTomtat||[];
+/* TDM:BEGIN — nhãn giá trị 2 biểu đồ tab Tiến độ mẫu (28/11/2026) */
+const tdmFmt = v => Number(v).toLocaleString('vi-VN');
+// giãn danh sách nhãn theo trục y (đã sắp xếp) để cách nhau tối thiểu gap px, giữ trong [lo, hi]
+const tdmGian = (L, gap, lo, hi) => {
+  L.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < L.length; i++) if (L[i].y - L[i - 1].y < gap) L[i].y = L[i - 1].y + gap;
+  if (L.length && L[L.length - 1].y > hi) { L[L.length - 1].y = hi; for (let i = L.length - 2; i >= 0; i--) if (L[i + 1].y - L[i].y < gap) L[i].y = L[i + 1].y - gap; }
+  if (L.length && L[0].y < lo) { L[0].y = lo; for (let i = 1; i < L.length; i++) if (L[i].y - L[i - 1].y < gap) L[i].y = L[i - 1].y + gap; }
+  return L;
+};
+const tdmDonutLbl = {
+  id: 'tdmDonutLbl',
+  afterDatasetsDraw(chart) {
+    const {ctx} = chart, meta = chart.getDatasetMeta(0), ds = chart.data.datasets[0];
+    if (!meta || !meta.data.length) return;
+    const vis = i => chart.getDataVisibility(i) && +ds.data[i] > 0;
+    const tot = ds.data.reduce((a, v, i) => a + (vis(i) ? +v : 0), 0); if (!tot) return;
+    const ca = chart.chartArea, out = {L: [], R: []};
+    ctx.save();
+    meta.data.forEach((arc, i) => {
+      if (!vis(i)) return;
+      const {x, y, startAngle: a0, endAngle: a1, innerRadius: ri, outerRadius: ro} = arc.getProps(['x', 'y', 'startAngle', 'endAngle', 'innerRadius', 'outerRadius'], true);
+      const m = (a0 + a1) / 2, v = +ds.data[i], pct = (v / tot * 100).toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
+      if (a1 - a0 >= 0.5) {          // lát đủ rộng: số + % trong lát
+        const r = (ri + ro) / 2, cx = x + Math.cos(m) * r, cy = y + Math.sin(m) * r;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11px Segoe UI,Arial'; ctx.fillText(tdmFmt(v), cx, cy - 6);
+        ctx.font = '9px Segoe UI,Arial'; ctx.fillText(pct, cx, cy + 6);
+      } else {                       // lát hẹp: đưa ra ngoài, vạch nối
+        const side = Math.cos(m) >= 0 ? 'R' : 'L';
+        out[side].push({ax: x + Math.cos(m) * ro, ay: y + Math.sin(m) * ro, y: y + Math.sin(m) * (ro + 10), x0: x, ro, t: tdmFmt(v) + ' · ' + pct, c: Array.isArray(ds.backgroundColor) ? ds.backgroundColor[i] : '#333'});
+      }
+    });
+    ['L', 'R'].forEach(sd => tdmGian(out[sd], 12, ca.top + 6, ca.bottom - 6).forEach(o => {
+      const lx = sd === 'R' ? o.x0 + o.ro + 8 : o.x0 - o.ro - 8;
+      ctx.strokeStyle = '#888'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(o.ax, o.ay); ctx.lineTo(lx, o.y); ctx.stroke();
+      ctx.font = 'bold 10px Segoe UI,Arial'; ctx.textBaseline = 'middle'; ctx.fillStyle = String(o.c).slice(0, 7);
+      ctx.textAlign = sd === 'R' ? 'left' : 'right'; ctx.fillText(o.t, lx + (sd === 'R' ? 2 : -2), o.y);
+    }));
+    const c0 = meta.data[0];        // tổng ở tâm
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1B5E20';
+    ctx.font = 'bold 15px Segoe UI,Arial'; ctx.fillText(tdmFmt(tot), c0.x, c0.y - 6);
+    ctx.font = '9px Segoe UI,Arial'; ctx.fillStyle = '#666'; ctx.fillText('tổng YC', c0.x, c0.y + 9);
+    ctx.restore();
+  }
+};
+const tdmStackLbl = {
+  id: 'tdmStackLbl',
+  afterDatasetsDraw(chart) {
+    const {ctx} = chart, ca = chart.chartArea, n = (chart.data.labels || []).length;
+    ctx.save();
+    for (let i = 0; i < n; i++) {
+      let tot = 0, top = Infinity, bx = null, bw = 0; const side = [];
+      chart.data.datasets.forEach((ds, di) => {
+        const meta = chart.getDatasetMeta(di); if (!chart.isDatasetVisible(di) || !meta.data[i]) return;
+        const v = +ds.data[i] || 0; if (!v) return;
+        const b = meta.data[i].getProps(['x', 'y', 'base', 'width'], true), h = Math.abs(b.base - b.y);
+        tot += v; top = Math.min(top, b.y, b.base); bx = b.x; bw = b.width;
+        if (h >= 13) {               // đoạn đủ cao: số giữa đoạn
+          ctx.font = 'bold 10px Segoe UI,Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1a1a1a';
+          ctx.fillText(tdmFmt(v), b.x, (b.y + b.base) / 2);
+        } else side.push({y: (b.y + b.base) / 2, ay: (b.y + b.base) / 2, t: tdmFmt(v), c: String(ds.backgroundColor).slice(0, 7)});
+      });
+      if (bx === null) continue;
+      tdmGian(side, 11, ca.top + 5, ca.bottom - 5).forEach(o => {   // đoạn mỏng: nhãn bên phải cột, giãn không đè
+        const x1 = bx + bw / 2;
+        ctx.strokeStyle = o.c; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, o.ay); ctx.lineTo(x1 + 5, o.y); ctx.stroke();
+        ctx.font = 'bold 9px Segoe UI,Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.c; ctx.fillText(o.t, x1 + 7, o.y);
+      });
+    }
+    ctx.restore();
+  }
+};
+/* TDM:END */
   charts.bctDoughnut=mkChart('c-bct-doughnut',{type:'doughnut',
     data:{labels:bc.map(b=>b.phanLoai),datasets:[{data:bc.map(b=>b.total),backgroundColor:[GOLD,RED,GREEN,NAVY],borderWidth:0}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',/*TDM*/layout:{padding:{top:10,bottom:2,left:30,right:30}},
       plugins:{legend:{position:'bottom',labels:{font:{size:9},boxWidth:10,padding:5}},
-        tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed}`}}}}
+        tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed}`}}}},plugins:[tdmDonutLbl]/*TDM*/
   });
 
   charts.bctBar=mkChart('c-bct-bar',{type:'bar',
@@ -5371,7 +5445,8 @@ function initCharts() {
       {label:'Quá hạn',data:bc.map(b=>b.cham||0),backgroundColor:RED+'99',borderRadius:3},
     ]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:9},boxWidth:10,padding:5}}},
-      scales:{x:{stacked:true,ticks:{font:{size:9}}},y:{stacked:true,beginAtZero:true,ticks:{font:{size:9},stepSize:1}}}}
+      datasets:{bar:{barPercentage:0.62}},/*TDM*/
+      scales:{x:{stacked:true,ticks:{font:{size:9}}},y:{stacked:true,beginAtZero:true,grace:'5%',ticks:{font:{size:9}}}}},plugins:[tdmStackLbl]/*TDM*/
   });
 
   // ── Chart PIC NPI — Tổng nhận / Hoàn thành / Quá hạn ──
